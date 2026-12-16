@@ -489,6 +489,15 @@
         .gs-value { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; }
         .gs-value img { background: #fff; border-radius: 6px; padding: 2px 6px; min-height: 26px; }
         .gs-note { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); opacity: 0.8; text-align: center; }
+        /* 快捷筛选栏 */
+        .quick-filter-bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px; padding:12px 16px; background:rgba(139,92,246,0.07); border:1px solid rgba(167,139,250,0.2); border-radius:12px; }
+        .qf-label { font-size:0.82rem; color:var(--text-muted); margin-right:4px; font-weight:600; }
+        .qf-btn { background:rgba(30,27,46,0.9); color:var(--text,#e8e6f0); border:1px solid rgba(167,139,250,0.3); padding:6px 14px; border-radius:18px; cursor:pointer; font-size:0.82rem; transition:0.2s; }
+        .qf-btn:hover { border-color:var(--accent-light); color:var(--accent-light); }
+        .qf-btn.active { background:linear-gradient(135deg,#8b5cf6,#a78bfa); color:#fff; border-color:transparent; font-weight:700; }
+        /* 工具官网点击量 */
+        .tool-hits { font-size:0.76rem; color:var(--text-muted); margin:8px 0 0; }
+        .hits-num { color:var(--accent-light); font-weight:700; }
         @media (max-width: 600px) { .gs-grid { gap: 20px; } .gs-item { min-width: 110px; } }
         .stats-bar strong { color: var(--accent-light); }
         .stats-bar span { white-space: nowrap; }
@@ -548,6 +557,15 @@
                     <button class="sort-btn" onclick="setSort('name')">🔤 名称排序</button>
                 </div>
             </div>
+            <div class="quick-filter-bar">
+                <span class="qf-label">⚡ 快捷筛选</span>
+                <button class="qf-btn active" id="qfAll" onclick="setQuickFilter('all', this)">全部</button>
+                <button class="qf-btn" onclick="setQuickFilter('high', this)">⭐ 评价高</button>
+                <button class="qf-btn" onclick="setQuickFilter('hot', this)">🔥 热门</button>
+                <button class="qf-btn" onclick="setQuickFilter('common', this)">✨ 常用</button>
+                <button class="qf-btn" onclick="setQuickFilter('paid', this)">💰 收费</button>
+                <button class="qf-btn" onclick="setQuickFilter('free', this)">🆓 免费</button>
+            </div>
             <div class="tools-grid" id="toolsGrid"></div>
             <div class="empty-state" id="emptyState" style="display:none;">
                 <div class="empty-state-icon">🔍</div>
@@ -573,6 +591,14 @@
                 <div class="gs-item">
                     <div class="gs-label">📅 本月访问</div>
                     <div class="gs-value"><img id="gsMonthImg" src="" alt="计数加载中…" /><span>次</span></div>
+                </div>
+                <div class="gs-item">
+                    <div class="gs-label">📊 当季访问</div>
+                    <div class="gs-value"><img id="gsQuarterImg" src="" alt="计数加载中…" /><span>次</span></div>
+                </div>
+                <div class="gs-item">
+                    <div class="gs-label">📈 当年访问</div>
+                    <div class="gs-value"><img id="gsYearImg" src="" alt="计数加载中…" /><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">🕐 历史累计</div>
@@ -1064,6 +1090,7 @@
         // ============ 全局状态 ============
         let activeCategory = 'all';
         let activeSort = 'default';
+        let activeQuickFilter = 'all';
         let searchQuery = '';
 
         // ============ 访问统计系统 ============
@@ -1071,12 +1098,16 @@
         (function initGlobalStats(){
             try {
                 const now = new Date();
-                const ym = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
-                const base = 'https://count.getloli.com/@';
-                const q = '?theme=moebooru&padding=6&scale=1&align=center';
-                const set = (id, name) => { const e = document.getElementById(id); if (e) e.src = base + name + q; };
-                set('gsTotalImg', 'husimida-ai-supermarket-total');
-                set('gsMonthImg', 'husimida-ai-supermarket-' + ym);
+                const y = now.getFullYear();
+                const mo = String(now.getMonth()+1).padStart(2,'0');
+                const q = Math.floor(now.getMonth()/3)+1;
+                const base = 'https://count.getloli.com/@husimida-ai-supermarket-';
+                const th = '?theme=moebooru&padding=6&scale=1&align=center';
+                const set = (id, key) => { const e = document.getElementById(id); if (e) e.src = base + key + th; };
+                set('gsMonthImg', y + '-' + mo);
+                set('gsQuarterImg', y + '-Q' + q);
+                set('gsYearImg', String(y));
+                set('gsTotalImg', 'total');
             } catch(e) { /* 计数加载失败不影响页面 */ }
         })();
         const STATS_KEY = 'ai_supermarket_stats';
@@ -1346,6 +1377,19 @@
                 filtered = filtered.filter(t => t.cat === activeCategory);
             }
 
+            // 快捷筛选
+            if (activeQuickFilter === 'high') {
+                filtered = filtered.filter(t => t.rating >= 4.7);
+            } else if (activeQuickFilter === 'hot') {
+                filtered = filtered.filter(t => t.hot === true);
+            } else if (activeQuickFilter === 'common') {
+                filtered = filtered.filter(t => t.rating >= 4.5 && !t.hot);
+            } else if (activeQuickFilter === 'paid') {
+                filtered = filtered.filter(t => !(t.free === true || /免费/.test(t.pricing)));
+            } else if (activeQuickFilter === 'free') {
+                filtered = filtered.filter(t => t.free === true || /免费/.test(t.pricing));
+            }
+
             // 搜索过滤
             if (searchQuery.trim()) {
                 const q = searchQuery.toLowerCase();
@@ -1370,6 +1414,39 @@
             }
 
             return filtered;
+        }
+
+        // 快捷筛选
+        function setQuickFilter(f, btn) {
+            activeQuickFilter = f;
+            document.querySelectorAll('.qf-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderTools();
+        }
+
+        // 每工具官网点击量：点击时 +1（公共计数器，所有用户共享）
+        function hitTool(id) {
+            try { const im = new Image(); im.src = 'https://count.getloli.com/@aisup-tool-' + id + '?t=' + Date.now(); } catch(e) {}
+            const el = document.querySelector('.hits-num[data-id="' + id + '"]');
+            if (el) { setTimeout(() => { el.dataset.loaded = ''; loadOneHit(el); }, 800); }
+        }
+        function loadOneHit(el) {
+            const id = el.dataset.id;
+            el.dataset.loaded = '1';
+            fetch('https://count.getloli.com/get/@aisup-tool-' + id, { cache:'no-store' })
+                .then(r => r.text())
+                .then(t => { const m = t.match(/\d+/); el.textContent = m ? Number(m[0]).toLocaleString() : '0'; })
+                .catch(() => { el.textContent = '—'; el.dataset.loaded = ''; });
+        }
+        let hitObserver = null;
+        function observeHits() {
+            const nodes = document.querySelectorAll('.hits-num[data-id]:not([data-loaded])');
+            if (!('IntersectionObserver' in window)) { nodes.forEach(loadOneHit); return; }
+            if (hitObserver) hitObserver.disconnect();
+            hitObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { loadOneHit(e.target); hitObserver.unobserve(e.target); } });
+            }, { rootMargin:'200px' });
+            nodes.forEach(n => hitObserver.observe(n));
         }
 
         // 搜索
@@ -1415,14 +1492,16 @@
                                 }).join('')}
                                 <span class="tool-tag">${catName}</span>
                             </div>
+                            <div class="tool-hits">🔥 官网点击 <span class="hits-num" data-id="${tool.id}">…</span></div>
                             <div class="tool-actions" onclick="event.stopPropagation()">
-                                <a href="${tool.website}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🔗 访问官网</a>
+                                <a href="${tool.website}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="hitTool(${tool.id})">🔗 访问官网</a>
                                 <button class="btn btn-outline btn-sm" onclick="openDetail(${tool.id})">📋 查看详情</button>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
+            observeHits();
         }
 
         // 获取分类emoji
@@ -1524,6 +1603,9 @@
         function resetAll() {
             activeCategory = 'all';
             activeSort = 'default';
+            activeQuickFilter = 'all';
+            document.querySelectorAll('.qf-btn').forEach(b => b.classList.remove('active'));
+            const qfAll = document.getElementById('qfAll'); if (qfAll) qfAll.classList.add('active');
             searchQuery = '';
             document.getElementById('searchInput').value = '';
             renderCategories();
