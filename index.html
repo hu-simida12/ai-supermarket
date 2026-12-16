@@ -488,6 +488,7 @@
         .gs-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
         .gs-value { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; }
         .gs-num { display:inline-block; min-width:1.8em; padding:2px 7px; background:#fff; color:#6d28d9; border-radius:6px; font-weight:700; text-align:center; }
+        .gs-img { background:#fff; border-radius:6px; padding:2px 6px; min-height:26px; vertical-align:middle; }
         .gs-note { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); opacity: 0.8; text-align: center; }
         /* 快捷筛选栏 */
         .quick-filter-bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px; padding:12px 16px; background:rgba(139,92,246,0.07); border:1px solid rgba(167,139,250,0.2); border-radius:12px; }
@@ -498,6 +499,7 @@
         /* 工具官网点击量 */
         .tool-hits { font-size:0.76rem; color:var(--text-muted); margin:8px 0 0; }
         .hits-num { color:var(--accent-light); font-weight:700; }
+        .hits-img { height:22px; vertical-align:middle; background:#fff; border-radius:4px; padding:1px 4px; }
         @media (max-width: 600px) { .gs-grid { gap: 20px; } .gs-item { min-width: 110px; } }
         .stats-bar strong { color: var(--accent-light); }
         .stats-bar span { white-space: nowrap; }
@@ -590,19 +592,19 @@
             <div class="gs-grid">
                 <div class="gs-item">
                     <div class="gs-label">📅 本月访问</div>
-                    <div class="gs-value"><span class="gs-num" id="gsMonthNum">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsMonthImg" src="" alt="加载中" /><span class="gs-num" id="gsMonthNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📊 当季访问</div>
-                    <div class="gs-value"><span class="gs-num" id="gsQuarterNum">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsQuarterImg" src="" alt="加载中" /><span class="gs-num" id="gsQuarterNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📈 当年访问</div>
-                    <div class="gs-value"><span class="gs-num" id="gsYearNum">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsYearImg" src="" alt="加载中" /><span class="gs-num" id="gsYearNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">🕐 历史累计</div>
-                    <div class="gs-value"><span class="gs-num" id="gsTotalNum">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsTotalImg" src="" alt="加载中" /><span class="gs-num" id="gsTotalNum" style="display:none">—</span><span>次</span></div>
                 </div>
             </div>
             <div class="gs-note">数据来自公共计数器，跨设备跨用户共享，每次打开页面自动累加</div>
@@ -1096,9 +1098,8 @@
         // ============ 访问统计系统 ============
         // ============ 全站共享访问计数（公共计数器，跨用户可见）============
         (function initGlobalStats(){
-            // 四个维度共用同一累计语义：累计 ≥ 当年 ≥ 当季 ≥ 当月。
-            // Moe Counter 的四个 key 各自独立累加，不天然满足包含关系，
-            // 故读取原始计数后做单调化修正再展示。
+            // 主路径：Moe Counter 图片天然跨域，加载即 +1 且由服务端渲染数字，刷新实时更新。
+            // 增强：若 get 数字接口可用，读取后做单调化（累计≥年≥季≥月）覆盖显示；读不到则保留图片。
             try {
                 const now = new Date();
                 const y = now.getFullYear();
@@ -1107,29 +1108,38 @@
                 const P = 'husimida-ai-supermarket-';
                 const BASE = 'https://count.getloli.com/';
                 const defs = [
-                    ['gsMonthNum',   P + y + '-' + mo],
-                    ['gsQuarterNum', P + y + '-Q' + q],
-                    ['gsYearNum',    P + String(y)],
-                    ['gsTotalNum',   P + 'total']
+                    ['gsMonth',   P + y + '-' + mo],
+                    ['gsQuarter', P + y + '-Q' + q],
+                    ['gsYear',    P + String(y)],
+                    ['gsTotal',   P + 'total']
                 ];
-                // 每次访问给四个 key 各 +1（带时间戳防 CDN 缓存导致的计数漂移）
-                defs.forEach(d => { try { const im = new Image(); im.src = BASE + '@' + d[1] + '?t=' + Date.now(); } catch(e){} });
-                // 读取原始数字
-                Promise.all(defs.map(d =>
-                    fetch(BASE + 'get/@' + d[1], { cache:'no-store' })
-                        .then(r => r.text())
-                        .then(t => { const m = String(t).match(/\d+/); return m ? parseInt(m[0],10) : 0; })
-                        .catch(() => 0)
-                )).then(v => {
-                    let month = v[0], quarter = v[1], year = v[2], total = v[3];
-                    // 单调化：累计≥年≥季≥月
-                    total   = Math.max(total, year, quarter, month);
-                    year    = Math.min(Math.max(year, quarter), total);
-                    quarter = Math.min(Math.max(quarter, month), year);
-                    month   = Math.min(month, quarter);
-                    const out = { gsMonthNum:month, gsQuarterNum:quarter, gsYearNum:year, gsTotalNum:total };
-                    Object.keys(out).forEach(id => { const e = document.getElementById(id); if (e) e.textContent = out[id].toLocaleString(); });
-                }).catch(() => {});
+                // 图片计数 + 显示（带时间戳防缓存，保证每次刷新都重新计数）
+                defs.forEach(d => {
+                    const img = document.getElementById(d[0] + 'Img');
+                    if (img) img.src = BASE + '@' + d[1] + '?theme=moebooru&padding=6&scale=1&align=center&t=' + Date.now();
+                });
+                // 增强：稍延迟读数字（等 +1 落库），成功则单调化覆盖
+                setTimeout(() => {
+                    Promise.all(defs.map(d =>
+                        fetch(BASE + 'get/@' + d[1], { cache:'no-store' })
+                            .then(r => r.text())
+                            .then(t => { const m = String(t).match(/\d+/); return m ? parseInt(m[0],10) : 0; })
+                            .catch(() => 0)
+                    )).then(v => {
+                        if (!v.some(x => x > 0)) return; // 全 0/读不到 => 保留图片显示
+                        let month = v[0], quarter = v[1], year = v[2], total = v[3];
+                        total   = Math.max(total, year, quarter, month);
+                        year    = Math.min(Math.max(year, quarter), total);
+                        quarter = Math.min(Math.max(quarter, month), year);
+                        month   = Math.min(month, quarter);
+                        const out = { gsMonth:month, gsQuarter:quarter, gsYear:year, gsTotal:total };
+                        defs.forEach(d => {
+                            const num = document.getElementById(d[0] + 'Num');
+                            const img = document.getElementById(d[0] + 'Img');
+                            if (num && img) { num.textContent = out[d[0]].toLocaleString(); num.style.display=''; img.style.display='none'; }
+                        });
+                    }).catch(() => {});
+                }, 600);
             } catch(e) { /* 计数加载失败不影响页面 */ }
         })();
         const STATS_KEY = 'ai_supermarket_stats';
@@ -1448,13 +1458,14 @@
 
         // 每工具官网点击量：点击时 +1（公共计数器，所有用户共享）
         function hitTool(id) {
-            try { const im = new Image(); im.src = 'https://count.getloli.com/@aisup-tool-' + id + '?t=' + Date.now(); } catch(e) {}
+            // +1 由新开工具网址时计数器图片完成；这里刷新本卡片显示图片到最新值
             const el = document.querySelector('.hits-num[data-id="' + id + '"]');
-            if (el) { setTimeout(() => { el.dataset.loaded = ''; loadOneHit(el); }, 800); }
+            if (el) { setTimeout(() => { if (el.tagName === 'IMG') el.src = 'https://count.getloli.com/@aisup-tool-' + id + '?theme=moebooru&t=' + Date.now(); else loadOneHit(el); }, 900); }
         }
         function loadOneHit(el) {
             const id = el.dataset.id;
             el.dataset.loaded = '1';
+            if (el.tagName === 'IMG') { el.src = 'https://count.getloli.com/@aisup-tool-' + id + '?theme=moebooru&t=' + Date.now(); return; }
             fetch('https://count.getloli.com/get/@aisup-tool-' + id, { cache:'no-store' })
                 .then(r => r.text())
                 .then(t => { const m = t.match(/\d+/); el.textContent = m ? Number(m[0]).toLocaleString() : '0'; })
@@ -1514,7 +1525,7 @@
                                 }).join('')}
                                 <span class="tool-tag">${catName}</span>
                             </div>
-                            <div class="tool-hits">🔥 官网点击 <span class="hits-num" data-id="${tool.id}">…</span></div>
+                            <div class="tool-hits">🔥 官网点击 <img class="hits-num hits-img" data-id="${tool.id}" src="" alt="计数" /></div>
                             <div class="tool-actions" onclick="event.stopPropagation()">
                                 <a href="${tool.website}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="hitTool(${tool.id})">🔗 访问官网</a>
                                 <button class="btn btn-outline btn-sm" onclick="openDetail(${tool.id})">📋 查看详情</button>
