@@ -476,6 +476,20 @@
             margin-top: 40px;
         }
         .footer a { color: var(--accent-light); text-decoration: none; }
+        /* 全站共享访问计数（所有用户可见） */
+        .global-stats {
+            max-width: 720px; margin: 0 auto 18px; padding: 16px 20px;
+            background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(167,139,250,0.05));
+            border: 1px solid rgba(167,139,250,0.3); border-radius: 16px;
+        }
+        .gs-title { font-size: 0.95rem; font-weight: 700; color: var(--accent-light); margin-bottom: 12px; }
+        .gs-grid { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; }
+        .gs-item { text-align: center; min-width: 130px; }
+        .gs-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+        .gs-value { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; }
+        .gs-value img { background: #fff; border-radius: 6px; padding: 2px 6px; min-height: 26px; }
+        .gs-note { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); opacity: 0.8; text-align: center; }
+        @media (max-width: 600px) { .gs-grid { gap: 20px; } .gs-item { min-width: 110px; } }
         .stats-bar strong { color: var(--accent-light); }
         .stats-bar span { white-space: nowrap; }
         @media (max-width: 480px) {
@@ -553,6 +567,20 @@
 
     <!-- 页脚 -->
     <footer class="footer">
+        <div class="global-stats" id="globalStats">
+            <div class="gs-title">🌐 全站访问统计 · 所有用户共享可见</div>
+            <div class="gs-grid">
+                <div class="gs-item">
+                    <div class="gs-label">📅 本月访问</div>
+                    <div class="gs-value"><img id="gsMonthImg" src="" alt="计数加载中…" /><span>次</span></div>
+                </div>
+                <div class="gs-item">
+                    <div class="gs-label">🕐 历史累计</div>
+                    <div class="gs-value"><img id="gsTotalImg" src="" alt="计数加载中…" /><span>次</span></div>
+                </div>
+            </div>
+            <div class="gs-note">数据来自公共计数器，跨设备跨用户共享，每次打开页面自动累加</div>
+        </div>
         <div class="stats-bar" id="statsBar" style="display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:16px;font-size:0.85rem;">
             <span title="本机统计：仅记录当前设备/浏览器的访问次数">👁️ 今日 <strong id="statToday">0</strong></span>
             <span title="本机统计：仅记录当前设备/浏览器的访问次数">📅 本月 <strong id="statMonth">0</strong></span>
@@ -1039,6 +1067,18 @@
         let searchQuery = '';
 
         // ============ 访问统计系统 ============
+        // ============ 全站共享访问计数（公共计数器，跨用户可见）============
+        (function initGlobalStats(){
+            try {
+                const now = new Date();
+                const ym = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+                const base = 'https://count.getloli.com/@';
+                const q = '?theme=moebooru&padding=6&scale=1&align=center';
+                const set = (id, name) => { const e = document.getElementById(id); if (e) e.src = base + name + q; };
+                set('gsTotalImg', 'husimida-ai-supermarket-total');
+                set('gsMonthImg', 'husimida-ai-supermarket-' + ym);
+            } catch(e) { /* 计数加载失败不影响页面 */ }
+        })();
         const STATS_KEY = 'ai_supermarket_stats';
         function getStats() {
             try { return JSON.parse(localStorage.getItem(STATS_KEY)) || {}; } catch(e) { return {}; }
