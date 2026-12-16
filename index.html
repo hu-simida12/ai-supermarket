@@ -487,7 +487,7 @@
         .gs-item { text-align: center; min-width: 130px; }
         .gs-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
         .gs-value { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; }
-        .gs-value img { background: #fff; border-radius: 6px; padding: 2px 6px; min-height: 26px; }
+        .gs-num { display:inline-block; min-width:1.8em; padding:2px 7px; background:#fff; color:#6d28d9; border-radius:6px; font-weight:700; text-align:center; }
         .gs-note { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); opacity: 0.8; text-align: center; }
         /* 快捷筛选栏 */
         .quick-filter-bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px; padding:12px 16px; background:rgba(139,92,246,0.07); border:1px solid rgba(167,139,250,0.2); border-radius:12px; }
@@ -590,19 +590,19 @@
             <div class="gs-grid">
                 <div class="gs-item">
                     <div class="gs-label">📅 本月访问</div>
-                    <div class="gs-value"><img id="gsMonthImg" src="" alt="计数加载中…" /><span>次</span></div>
+                    <div class="gs-value"><span class="gs-num" id="gsMonthNum">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📊 当季访问</div>
-                    <div class="gs-value"><img id="gsQuarterImg" src="" alt="计数加载中…" /><span>次</span></div>
+                    <div class="gs-value"><span class="gs-num" id="gsQuarterNum">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📈 当年访问</div>
-                    <div class="gs-value"><img id="gsYearImg" src="" alt="计数加载中…" /><span>次</span></div>
+                    <div class="gs-value"><span class="gs-num" id="gsYearNum">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">🕐 历史累计</div>
-                    <div class="gs-value"><img id="gsTotalImg" src="" alt="计数加载中…" /><span>次</span></div>
+                    <div class="gs-value"><span class="gs-num" id="gsTotalNum">—</span><span>次</span></div>
                 </div>
             </div>
             <div class="gs-note">数据来自公共计数器，跨设备跨用户共享，每次打开页面自动累加</div>
@@ -1096,18 +1096,40 @@
         // ============ 访问统计系统 ============
         // ============ 全站共享访问计数（公共计数器，跨用户可见）============
         (function initGlobalStats(){
+            // 四个维度共用同一累计语义：累计 ≥ 当年 ≥ 当季 ≥ 当月。
+            // Moe Counter 的四个 key 各自独立累加，不天然满足包含关系，
+            // 故读取原始计数后做单调化修正再展示。
             try {
                 const now = new Date();
                 const y = now.getFullYear();
                 const mo = String(now.getMonth()+1).padStart(2,'0');
                 const q = Math.floor(now.getMonth()/3)+1;
-                const base = 'https://count.getloli.com/@husimida-ai-supermarket-';
-                const th = '?theme=moebooru&padding=6&scale=1&align=center';
-                const set = (id, key) => { const e = document.getElementById(id); if (e) e.src = base + key + th; };
-                set('gsMonthImg', y + '-' + mo);
-                set('gsQuarterImg', y + '-Q' + q);
-                set('gsYearImg', String(y));
-                set('gsTotalImg', 'total');
+                const P = 'husimida-ai-supermarket-';
+                const BASE = 'https://count.getloli.com/';
+                const defs = [
+                    ['gsMonthNum',   P + y + '-' + mo],
+                    ['gsQuarterNum', P + y + '-Q' + q],
+                    ['gsYearNum',    P + String(y)],
+                    ['gsTotalNum',   P + 'total']
+                ];
+                // 每次访问给四个 key 各 +1（带时间戳防 CDN 缓存导致的计数漂移）
+                defs.forEach(d => { try { const im = new Image(); im.src = BASE + '@' + d[1] + '?t=' + Date.now(); } catch(e){} });
+                // 读取原始数字
+                Promise.all(defs.map(d =>
+                    fetch(BASE + 'get/@' + d[1], { cache:'no-store' })
+                        .then(r => r.text())
+                        .then(t => { const m = String(t).match(/\d+/); return m ? parseInt(m[0],10) : 0; })
+                        .catch(() => 0)
+                )).then(v => {
+                    let month = v[0], quarter = v[1], year = v[2], total = v[3];
+                    // 单调化：累计≥年≥季≥月
+                    total   = Math.max(total, year, quarter, month);
+                    year    = Math.min(Math.max(year, quarter), total);
+                    quarter = Math.min(Math.max(quarter, month), year);
+                    month   = Math.min(month, quarter);
+                    const out = { gsMonthNum:month, gsQuarterNum:quarter, gsYearNum:year, gsTotalNum:total };
+                    Object.keys(out).forEach(id => { const e = document.getElementById(id); if (e) e.textContent = out[id].toLocaleString(); });
+                }).catch(() => {});
             } catch(e) { /* 计数加载失败不影响页面 */ }
         })();
         const STATS_KEY = 'ai_supermarket_stats';
