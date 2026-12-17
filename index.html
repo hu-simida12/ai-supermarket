@@ -488,7 +488,7 @@
         .gs-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
         .gs-value { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.9rem; }
         .gs-num { display:inline-block; min-width:1.8em; padding:2px 7px; background:#fff; color:#6d28d9; border-radius:6px; font-weight:700; text-align:center; }
-        .gs-img { background:#fff; border-radius:6px; padding:2px 6px; min-height:26px; vertical-align:middle; }
+        .gs-img { background:#fff; border-radius:6px; padding:2px 6px; min-width:56px; min-height:26px; height:26px; object-fit:contain; vertical-align:middle; }
         .gs-note { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); opacity: 0.8; text-align: center; }
         /* 快捷筛选栏 */
         .quick-filter-bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px; padding:12px 16px; background:rgba(139,92,246,0.07); border:1px solid rgba(167,139,250,0.2); border-radius:12px; }
@@ -500,7 +500,7 @@
         .tool-hits { font-size:0.76rem; color:var(--text-muted); margin:8px 0 0; }
         .hits-num { color:var(--accent-light); font-weight:700; }
         .hits-img { height:22px; vertical-align:middle; background:#fff; border-radius:4px; padding:1px 4px; }
-        @media (max-width: 600px) { .gs-grid { gap: 20px; } .gs-item { min-width: 110px; } }
+        @media (max-width: 600px) { .global-stats { display:block !important; } .gs-grid { gap: 14px; } .gs-item { min-width: 120px; flex: 1 1 120px; } .gs-img { min-width: 50px; } }
         .stats-bar strong { color: var(--accent-light); }
         .stats-bar span { white-space: nowrap; }
         @media (max-width: 480px) {
@@ -592,22 +592,22 @@
             <div class="gs-grid">
                 <div class="gs-item">
                     <div class="gs-label">📅 本月访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsMonthImg" src="" alt="加载中" /><span class="gs-num" id="gsMonthNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsMonthImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsMonthNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📊 当季访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsQuarterImg" src="" alt="加载中" /><span class="gs-num" id="gsQuarterNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsQuarterImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsQuarterNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📈 当年访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsYearImg" src="" alt="加载中" /><span class="gs-num" id="gsYearNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsYearImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsYearNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">🕐 历史累计</div>
-                    <div class="gs-value"><img class="gs-img" id="gsTotalImg" src="" alt="加载中" /><span class="gs-num" id="gsTotalNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsTotalImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsTotalNum" style="display:none">—</span><span>次</span></div>
                 </div>
             </div>
-            <div class="gs-note">数据来自公共计数器，跨设备跨用户共享，每次打开页面自动累加</div>
+            <div class="gs-note">数据来自公共计数器，跨设备跨用户共享，每次打开/刷新页面自动累加；累计含历史数据</div>
         </div>
         <div class="stats-bar" id="statsBar" style="display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:16px;font-size:0.85rem;">
             <span title="本机统计：仅记录当前设备/浏览器的访问次数">👁️ 今日 <strong id="statToday">0</strong></span>
@@ -1098,28 +1098,44 @@
         // ============ 访问统计系统 ============
         // ============ 全站共享访问计数（公共计数器，跨用户可见）============
         (function initGlobalStats(){
-            // v2 全新 key 集：四个计数器从同一时刻创建、每次访问同步 +1。
-            // 同一周期内四者相等；跨月/季/年后新周期 key 从 0 起，
-            // 天然满足 累计 ≥ 当年 ≥ 当季 ≥ 当月，无需读数字做单调化。
+            // 累计沿用最早的 key（保留历史数据）；月/季/年用 v2 同步 key。
+            // 累计起点最早 → 天然满足 累计 ≥ 当年 ≥ 当季 ≥ 当月。
             try {
                 const now = new Date();
                 const y = now.getFullYear();
                 const mo = String(now.getMonth()+1).padStart(2,'0');
                 const q = Math.floor(now.getMonth()/3)+1;
                 const P = 'husimida-ai-supermarket-v2-';
-                const BASE = 'https://count.getloli.com/';
                 const defs = [
                     ['gsMonth',   P + y + '-' + mo],
                     ['gsQuarter', P + y + '-Q' + q],
                     ['gsYear',    P + String(y)],
-                    ['gsTotal',   P + 'total']
+                    ['gsTotal',   'husimida-ai-supermarket-total']
                 ];
                 defs.forEach(d => {
                     const img = document.getElementById(d[0] + 'Img');
-                    if (img) img.src = BASE + '@' + d[1] + '?theme=moebooru&padding=6&scale=1&align=center&t=' + Date.now();
+                    if (!img) return;
+                    img.dataset.key = d[1];
+                    // 不设 src=""：移动端 Safari 空 src 会导致后续赋值不重载
+                    img.src = 'https://count.getloli.com/@' + d[1]
+                            + '?theme=moebooru&t=' + Date.now();
                 });
             } catch(e) { /* 计数加载失败不影响页面 */ }
         })();
+        // Cloudflare 偶发 403 挑战页 → 换主题重试；两次失败显示占位
+        function gsImgFail(img){
+            const a = parseInt(img.dataset.attempt || '0', 10);
+            const themes = ['moebooru', 'github'];
+            if (a < themes.length) {
+                img.dataset.attempt = String(a + 1);
+                img.src = 'https://count.getloli.com/@' + img.dataset.key
+                        + '?theme=' + themes[a] + '&retry=' + a + '&t=' + Date.now();
+            } else {
+                img.style.display = 'none';
+                const fb = document.getElementById(img.id.replace('Img', 'Num'));
+                if (fb) fb.style.display = 'inline-block';
+            }
+        }
         const STATS_KEY = 'ai_supermarket_stats';
         function getStats() {
             try { return JSON.parse(localStorage.getItem(STATS_KEY)) || {}; } catch(e) { return {}; }
@@ -1503,7 +1519,7 @@
                                 }).join('')}
                                 <span class="tool-tag">${catName}</span>
                             </div>
-                            <div class="tool-hits">🔥 官网点击 <img class="hits-num hits-img" data-id="${tool.id}" src="" alt="计数" /></div>
+                            <div class="tool-hits">🔥 官网点击 <img class="hits-num hits-img" data-id="${tool.id}" alt="计数" onerror="this.onerror=null;this.src='https://count.getloli.com/@aisup-tool-${tool.id}?theme=github&retry=1&t='+Date.now()" /></div>
                             <div class="tool-actions" onclick="event.stopPropagation()">
                                 <a href="${tool.website}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="hitTool(${tool.id})">🔗 访问官网</a>
                                 <button class="btn btn-outline btn-sm" onclick="openDetail(${tool.id})">📋 查看详情</button>
