@@ -1098,14 +1098,15 @@
         // ============ 访问统计系统 ============
         // ============ 全站共享访问计数（公共计数器，跨用户可见）============
         (function initGlobalStats(){
-            // 主路径：Moe Counter 图片天然跨域，加载即 +1 且由服务端渲染数字，刷新实时更新。
-            // 增强：若 get 数字接口可用，读取后做单调化（累计≥年≥季≥月）覆盖显示；读不到则保留图片。
+            // v2 全新 key 集：四个计数器从同一时刻创建、每次访问同步 +1。
+            // 同一周期内四者相等；跨月/季/年后新周期 key 从 0 起，
+            // 天然满足 累计 ≥ 当年 ≥ 当季 ≥ 当月，无需读数字做单调化。
             try {
                 const now = new Date();
                 const y = now.getFullYear();
                 const mo = String(now.getMonth()+1).padStart(2,'0');
                 const q = Math.floor(now.getMonth()/3)+1;
-                const P = 'husimida-ai-supermarket-';
+                const P = 'husimida-ai-supermarket-v2-';
                 const BASE = 'https://count.getloli.com/';
                 const defs = [
                     ['gsMonth',   P + y + '-' + mo],
@@ -1113,33 +1114,10 @@
                     ['gsYear',    P + String(y)],
                     ['gsTotal',   P + 'total']
                 ];
-                // 图片计数 + 显示（带时间戳防缓存，保证每次刷新都重新计数）
                 defs.forEach(d => {
                     const img = document.getElementById(d[0] + 'Img');
                     if (img) img.src = BASE + '@' + d[1] + '?theme=moebooru&padding=6&scale=1&align=center&t=' + Date.now();
                 });
-                // 增强：稍延迟读数字（等 +1 落库），成功则单调化覆盖
-                setTimeout(() => {
-                    Promise.all(defs.map(d =>
-                        fetch(BASE + 'get/@' + d[1], { cache:'no-store' })
-                            .then(r => r.text())
-                            .then(t => { const m = String(t).match(/\d+/); return m ? parseInt(m[0],10) : 0; })
-                            .catch(() => 0)
-                    )).then(v => {
-                        if (!v.some(x => x > 0)) return; // 全 0/读不到 => 保留图片显示
-                        let month = v[0], quarter = v[1], year = v[2], total = v[3];
-                        total   = Math.max(total, year, quarter, month);
-                        year    = Math.min(Math.max(year, quarter), total);
-                        quarter = Math.min(Math.max(quarter, month), year);
-                        month   = Math.min(month, quarter);
-                        const out = { gsMonth:month, gsQuarter:quarter, gsYear:year, gsTotal:total };
-                        defs.forEach(d => {
-                            const num = document.getElementById(d[0] + 'Num');
-                            const img = document.getElementById(d[0] + 'Img');
-                            if (num && img) { num.textContent = out[d[0]].toLocaleString(); num.style.display=''; img.style.display='none'; }
-                        });
-                    }).catch(() => {});
-                }, 600);
             } catch(e) { /* 计数加载失败不影响页面 */ }
         })();
         const STATS_KEY = 'ai_supermarket_stats';
