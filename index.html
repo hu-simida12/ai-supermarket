@@ -592,19 +592,19 @@
             <div class="gs-grid">
                 <div class="gs-item">
                     <div class="gs-label">📅 本月访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsMonthImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsMonthNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsMonthImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsMonthNum" style="display:none">—</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📊 当季访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsQuarterImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsQuarterNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsQuarterImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsQuarterNum" style="display:none">—</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📈 当年访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsYearImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsYearNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsYearImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsYearNum" style="display:none">—</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">🕐 历史累计</div>
-                    <div class="gs-value"><img class="gs-img" id="gsTotalImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsTotalNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsTotalImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsTotalNum" style="display:none">—</span></div>
                 </div>
             </div>
             <div class="gs-note">历史访问数据已计入，跨设备跨用户共享；每次打开/刷新自动累加，累计≥当年≥当季≥本月</div>
@@ -1107,19 +1107,19 @@
                 const mo = String(now.getMonth()+1).padStart(2,'0');
                 const q = Math.floor(now.getMonth()/3)+1;
                 const B = 'https://visitor-badge.laobi.icu/badge?page_id=';
-                // 统一视觉：紫色数字、高度20、中文标签内嵌在 badge 中
+                // 统一视觉：紫色数字、高度20、badge 内只显示数字
                 const style = '&right_color=%238b5cf6&left_color=%23374356&height=22';
                 const defs = [
-                    ['gsMonth',   'husimida.aimart.' + y + '-' + mo, '本月'],
-                    ['gsQuarter', 'husimida.aimart.' + y + '-Q' + q, '当季'],
-                    ['gsYear',    'husimida.aimart.' + y,            '当年'],
-                    ['gsTotal',   'husimida.aimart.total',            '累计']
+                    ['gsMonth',   'husimida.aimart.' + y + '-' + mo],
+                    ['gsQuarter', 'husimida.aimart.' + y + '-Q' + q],
+                    ['gsYear',    'husimida.aimart.' + y],
+                    ['gsTotal',   'husimida.aimart.total']
                 ];
                 defs.forEach(d => {
                     const img = document.getElementById(d[0] + 'Img');
                     if (!img) return;
-                    const label = encodeURIComponent(d[2]);
-                    img.dataset.base = B + d[1] + '&left_text=' + label + style;
+                    // left_text 用空格：badge 内只渲染数字，无任何汉字
+                    img.dataset.base = B + d[1] + '&left_text=%20' + style;
                     // 不设 src=""：移动端 Safari 空 src 会导致后续赋值不重载
                     img.src = img.dataset.base + '&t=' + Date.now();
                 });
