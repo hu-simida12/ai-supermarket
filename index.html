@@ -592,22 +592,22 @@
             <div class="gs-grid">
                 <div class="gs-item">
                     <div class="gs-label">📅 本月访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsMonthImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsMonthNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsMonthImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsMonthNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📊 当季访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsQuarterImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsQuarterNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsQuarterImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsQuarterNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">📈 当年访问</div>
-                    <div class="gs-value"><img class="gs-img" id="gsYearImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsYearNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsYearImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsYearNum" style="display:none">—</span><span>次</span></div>
                 </div>
                 <div class="gs-item">
                     <div class="gs-label">🕐 历史累计</div>
-                    <div class="gs-value"><img class="gs-img" id="gsTotalImg" alt="加载中" data-attempt="0" onerror="gsImgFail(this)" /><span class="gs-num" id="gsTotalNum" style="display:none">—</span><span>次</span></div>
+                    <div class="gs-value"><img class="gs-img" id="gsTotalImg" alt="加载中" onerror="gsImgFail(this)" /><span class="gs-num" id="gsTotalNum" style="display:none">—</span><span>次</span></div>
                 </div>
             </div>
-            <div class="gs-note">数据来自公共计数器，跨设备跨用户共享，每次打开/刷新页面自动累加；累计含历史数据</div>
+            <div class="gs-note">数据来自公共计数器，跨设备跨用户共享，每次打开/刷新页面自动累加；四项同起点计数，累计≥当年≥当季≥本月</div>
         </div>
         <div class="stats-bar" id="statsBar" style="display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:16px;font-size:0.85rem;">
             <span title="本机统计：仅记录当前设备/浏览器的访问次数">👁️ 今日 <strong id="statToday">0</strong></span>
@@ -1098,38 +1098,38 @@
         // ============ 访问统计系统 ============
         // ============ 全站共享访问计数（公共计数器，跨用户可见）============
         (function initGlobalStats(){
-            // 累计沿用最早的 key（保留历史数据）；月/季/年用 v2 同步 key。
-            // 累计起点最早 → 天然满足 累计 ≥ 当年 ≥ 当季 ≥ 当月。
+            // 统一使用 visitor-badge（国内直连、非 Cloudflare、标准 SVG），四项格式一致、稳定显示。
+            // 四个 page_id 每次访问各 +1：同一周期内四项相等；跨月/季/年后新周期从 1 起，
+            // 天然满足 累计 ≥ 当年 ≥ 当季 ≥ 当月，无需读数字做单调化。
             try {
                 const now = new Date();
                 const y = now.getFullYear();
                 const mo = String(now.getMonth()+1).padStart(2,'0');
                 const q = Math.floor(now.getMonth()/3)+1;
-                const P = 'husimida-ai-supermarket-v2-';
+                const B = 'https://visitor-badge.laobi.icu/badge?page_id=';
+                // 统一视觉：紫色数字、高度20、中文标签内嵌在 badge 中
+                const style = '&right_color=%238b5cf6&left_color=%23374356&height=22';
                 const defs = [
-                    ['gsMonth',   P + y + '-' + mo],
-                    ['gsQuarter', P + y + '-Q' + q],
-                    ['gsYear',    P + String(y)],
-                    ['gsTotal',   'husimida-ai-supermarket-total']
+                    ['gsMonth',   'husimida.aimart.' + y + '-' + mo, '本月'],
+                    ['gsQuarter', 'husimida.aimart.' + y + '-Q' + q, '当季'],
+                    ['gsYear',    'husimida.aimart.' + y,            '当年'],
+                    ['gsTotal',   'husimida.aimart.total',            '累计']
                 ];
                 defs.forEach(d => {
                     const img = document.getElementById(d[0] + 'Img');
                     if (!img) return;
-                    img.dataset.key = d[1];
+                    const label = encodeURIComponent(d[2]);
+                    img.dataset.base = B + d[1] + '&left_text=' + label + style;
                     // 不设 src=""：移动端 Safari 空 src 会导致后续赋值不重载
-                    img.src = 'https://count.getloli.com/@' + d[1]
-                            + '?theme=moebooru&t=' + Date.now();
+                    img.src = img.dataset.base + '&t=' + Date.now();
                 });
             } catch(e) { /* 计数加载失败不影响页面 */ }
         })();
-        // Cloudflare 偶发 403 挑战页 → 换主题重试；两次失败显示占位
+        // 偶发网络抖动 → 延时重试一次（换时间戳破缓存）；仍失败才显示占位
         function gsImgFail(img){
-            const a = parseInt(img.dataset.attempt || '0', 10);
-            const themes = ['moebooru', 'github'];
-            if (a < themes.length) {
-                img.dataset.attempt = String(a + 1);
-                img.src = 'https://count.getloli.com/@' + img.dataset.key
-                        + '?theme=' + themes[a] + '&retry=' + a + '&t=' + Date.now();
+            if (!img.dataset.retried) {
+                img.dataset.retried = '1';
+                setTimeout(() => { if (img.dataset.base) img.src = img.dataset.base + '&retry=' + Date.now(); }, 1200);
             } else {
                 img.style.display = 'none';
                 const fb = document.getElementById(img.id.replace('Img', 'Num'));
@@ -1454,16 +1454,17 @@
         function hitTool(id) {
             // +1 由新开工具网址时计数器图片完成；这里刷新本卡片显示图片到最新值
             const el = document.querySelector('.hits-num[data-id="' + id + '"]');
-            if (el) { setTimeout(() => { if (el.tagName === 'IMG') el.src = 'https://count.getloli.com/@aisup-tool-' + id + '?theme=moebooru&t=' + Date.now(); else loadOneHit(el); }, 900); }
+            if (el) { setTimeout(() => { if (el.tagName === 'IMG') el.src = 'https://visitor-badge.laobi.icu/badge?page_id=aisup.tool-' + id + '&right_color=%238b5cf6&height=20&t=' + Date.now(); else loadOneHit(el); }, 900); }
         }
         function loadOneHit(el) {
             const id = el.dataset.id;
             el.dataset.loaded = '1';
-            if (el.tagName === 'IMG') { el.src = 'https://count.getloli.com/@aisup-tool-' + id + '?theme=moebooru&t=' + Date.now(); return; }
-            fetch('https://count.getloli.com/get/@aisup-tool-' + id, { cache:'no-store' })
-                .then(r => r.text())
-                .then(t => { const m = t.match(/\d+/); el.textContent = m ? Number(m[0]).toLocaleString() : '0'; })
-                .catch(() => { el.textContent = '—'; el.dataset.loaded = ''; });
+            if (el.tagName === 'IMG') { el.src = 'https://visitor-badge.laobi.icu/badge?page_id=aisup.tool-' + id + '&right_color=%238b5cf6&height=20&t=' + Date.now(); return; }
+            // 非 IMG 兜底：动态建图片加载计数
+            const im = document.createElement('img');
+            im.className = 'hits-img';
+            im.src = 'https://visitor-badge.laobi.icu/badge?page_id=aisup.tool-' + id + '&right_color=%238b5cf6&height=20&t=' + Date.now();
+            el.replaceWith(im);
         }
         let hitObserver = null;
         function observeHits() {
@@ -1519,7 +1520,7 @@
                                 }).join('')}
                                 <span class="tool-tag">${catName}</span>
                             </div>
-                            <div class="tool-hits">🔥 官网点击 <img class="hits-num hits-img" data-id="${tool.id}" alt="计数" onerror="this.onerror=null;this.src='https://count.getloli.com/@aisup-tool-${tool.id}?theme=github&retry=1&t='+Date.now()" /></div>
+                            <div class="tool-hits">🔥 官网点击 <img class="hits-num hits-img" data-id="${tool.id}" alt="计数" onerror="this.onerror=null;this.src='https://visitor-badge.laobi.icu/badge?page_id=aisup.tool-${tool.id}&right_color=%238b5cf6&height=20&retry=1&t='+Date.now()" /></div>
                             <div class="tool-actions" onclick="event.stopPropagation()">
                                 <a href="${tool.website}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="hitTool(${tool.id})">🔗 访问官网</a>
                                 <button class="btn btn-outline btn-sm" onclick="openDetail(${tool.id})">📋 查看详情</button>
