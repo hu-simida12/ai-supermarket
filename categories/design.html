@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>设计与创意工具大全（12款）| AI超市</title>
+<meta name="description" content="AI超市收录的设计与创意类AI工具合集，共 12 款，含定价、免费情况与选型结论对比。">
+<meta name="keywords" content="设计与创意,设计与创意工具,AI工具推荐,免费设计与创意">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI超市">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="设计与创意工具大全（12款）| AI超市">
+<meta property="og:description" content="AI超市收录的设计与创意类AI工具合集，共 12 款，含定价、免费情况与选型结论对比。">
+<meta property="og:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hu-simida12.github.io/ai-supermarket/categories/design.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="设计与创意工具大全（12款）| AI超市">
+<meta name="twitter:description" content="AI超市收录的设计与创意类AI工具合集，共 12 款，含定价、免费情况与选型结论对比。">
+<meta name="twitter:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<link rel="canonical" href="https://hu-simida12.github.io/ai-supermarket/categories/design.html">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"设计与创意 - AI工具分类 | AI超市","description":"AI超市收录的设计与创意类AI工具，共 12 款，含定价与评分对比。","url":"https://hu-simida12.github.io/ai-supermarket/categories/design.html","isPartOf":{"@type":"WebSite","name":"AI超市","url":"https://hu-simida12.github.io/ai-supermarket/"},"mainEntity":{"@type":"ItemList","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://hu-simida12.github.io/ai-supermarket/tools/figma-ai.html","name":"Figma AI"},{"@type":"ListItem","position":2,"url":"https://hu-simida12.github.io/ai-supermarket/tools/recraft.html","name":"Recraft"},{"@type":"ListItem","position":3,"url":"https://hu-simida12.github.io/ai-supermarket/tools/framer-ai.html","name":"Framer AI"},{"@type":"ListItem","position":4,"url":"https://hu-simida12.github.io/ai-supermarket/tools/beautiful-ai.html","name":"Beautiful.ai"},{"@type":"ListItem","position":5,"url":"https://hu-simida12.github.io/ai-supermarket/tools/lovart.html","name":"Lovart"},{"@type":"ListItem","position":6,"url":"https://hu-simida12.github.io/ai-supermarket/tools/pillowfort.html","name":"Pillowfort"},{"@type":"ListItem","position":7,"url":"https://hu-simida12.github.io/ai-supermarket/tools/zemith.html","name":"Zemith"},{"@type":"ListItem","position":8,"url":"https://hu-simida12.github.io/ai-supermarket/tools/looka.html","name":"Looka"},{"@type":"ListItem","position":9,"url":"https://hu-simida12.github.io/ai-supermarket/tools/galileo-ai.html","name":"Galileo AI"},{"@type":"ListItem","position":10,"url":"https://hu-simida12.github.io/ai-supermarket/tools/uizard.html","name":"Uizard"},{"@type":"ListItem","position":11,"url":"https://hu-simida12.github.io/ai-supermarket/tools/relume.html","name":"Relume"},{"@type":"ListItem","position":12,"url":"https://hu-simida12.github.io/ai-supermarket/tools/khroma.html","name":"Khroma"}]}}</script>
+
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){t=document.createElement('div');t.id='__toast';
+      t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:11px 20px;border-radius:99px;font-size:.86rem;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center';
+      document.body.appendChild(t);}
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.opacity='0';},2200);
+  }
+  window.__toast=toast;
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea');ta.value=text;
+      ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);
+      ta.select();var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);ok?res():rej();
+    });
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-share],[data-copy],[data-qr]');if(!el)return;
+    var url=el.getAttribute('data-url')||location.href;
+    var title=el.getAttribute('data-title')||document.title;
+    if(el.hasAttribute('data-share')){
+      if(navigator.share){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      }else{
+        copy(title+' '+url).then(function(){toast('链接与文案已复制，粘贴到微信/抖音/信息即可');})
+        .catch(function(){toast('复制失败，请手动复制地址栏');});
+      }
+      return;
+    }
+    if(el.hasAttribute('data-copy')){
+      copy(url).then(function(){toast('✅ 链接已复制');}).catch(function(){toast('复制失败'));});
+      return;
+    }
+    if(el.hasAttribute('data-qr')){
+      var host=document.getElementById('__qrhost');
+      if(!host){host=document.createElement('div');host.id='__qrhost';
+        host.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px';
+        host.innerHTML='<div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;text-align:center;max-width:320px"><div id="__qrimg"></div><p style="color:#94a3b8;font-size:.82rem;margin-top:12px">扫码在手机上打开</p><button class="btn btn-sm" onclick="this.closest(\'#__qrhost\').remove()">关闭</button></div>';
+        document.body.appendChild(host);
+        host.addEventListener('click',function(ev){if(ev.target===host)host.remove();});}
+      var box=document.getElementById('__qrimg');box.innerHTML='';
+      if(window.QRCode){
+        new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }else{
+        box.innerHTML='<p style="color:#94a3b8;font-size:.8rem">二维码组件加载中…</p>';
+        setTimeout(function(){if(window.QRCode)new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});},600);
+      }
+    }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html">
+    <span class="logo-icon">🛒</span>
+    <span><span class="logo-t">AI超市</span><br><span class="logo-s">AI TOOLS MARKET</span></span>
+  </a>
+  <nav class="head-right">
+    <a class="btn btn-sm" href="../index.html">🏪 全部工具</a>
+    <a class="btn btn-sm" href="../compare/pricing.html">💰 定价对比</a>
+    <a class="btn btn-sm" href="../rankings/free.html">🆓 免费榜</a>
+    <a class="btn btn-sm" href="../rankings/paid.html">💎 付费榜</a>
+    <a class="btn btn-sm" href="../decisions/">🧭 选型指南</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="crumb"><a href="../">首页</a> › 设计与创意</div>
+<div class="page-hero">
+  <h1>🎯 设计与创意</h1>
+  <p>共收录 12 款设计与创意工具，其中 8 款可免费使用。按评分排序，可直接对比价格与免费情况。</p>
+</div>
+<div class="actions">
+  <button class="btn btn-primary" data-share data-title="AI超市 · 设计与创意工具合集（12款）" data-url="https://hu-simida12.github.io/ai-supermarket/categories/design.html">📤 分享此页</button>
+  <button class="btn" data-copy data-url="https://hu-simida12.github.io/ai-supermarket/categories/design.html">🔗 复制链接</button>
+  <a class="btn" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Fcategories%2Fdesign.html&title=AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%9B%E6%84%8F%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86%EF%BC%8812%E6%AC%BE%EF%BC%89" target="_blank" rel="noopener">📢 微博</a>
+  <a class="btn" href="https://www.douyin.com/search/AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%9B%E6%84%8F%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86%EF%BC%8812%E6%AC%BE%EF%BC%89" target="_blank" rel="noopener">🎵 抖音</a>
+  <a class="btn" href="sms:?body=AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%9B%E6%84%8F%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86%EF%BC%8812%E6%AC%BE%EF%BC%89%20https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Fcategories%2Fdesign.html">💬 信息</a>
+  <button class="btn" data-qr data-url="https://hu-simida12.github.io/ai-supermarket/categories/design.html">📱 二维码</button>
+</div>
+<div class="card">
+  <h2>📋 全部工具（12）</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>工具</th><th>厂商</th><th>评分</th><th>免费</th><th>定价</th><th>选型</th></tr></thead>
+    <tbody><tr>
+      <td><a class="t-name" href="../tools/figma-ai.html">Figma AI</a></td>
+      <td class="t-vendor">Figma</td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $12/月</td>
+      <td><a class="btn btn-sm" href="../tools/figma-ai.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/recraft.html">Recraft</a></td>
+      <td class="t-vendor">Recraft</td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $12/月</td>
+      <td><a class="btn btn-sm" href="../tools/recraft.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/framer-ai.html">Framer AI</a></td>
+      <td class="t-vendor">Framer</td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费起 + 付费约$20/月</td>
+      <td><a class="btn btn-sm" href="../tools/framer-ai.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/beautiful-ai.html">Beautiful.ai</a></td>
+      <td class="t-vendor">Beautiful.ai</td>
+      <td class="num">4.3</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Pro $12/月</td>
+      <td><a class="btn btn-sm" href="../tools/beautiful-ai.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/lovart.html">Lovart</a></td>
+      <td class="t-vendor">Lovart</td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro</td>
+      <td><a class="btn btn-sm" href="../tools/lovart.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/pillowfort.html">Pillowfort</a></td>
+      <td class="t-vendor">Google Labs</td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费（限18岁+地区）</td>
+      <td><a class="btn btn-sm" href="../tools/pillowfort.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/zemith.html">Zemith</a></td>
+      <td class="t-vendor">Zemith</td>
+      <td class="num">4.3</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$15.99/月（Plus 150万积分）</td>
+      <td><a class="btn btn-sm" href="../tools/zemith.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/looka.html">Looka</a></td>
+      <td class="t-vendor">Looka</td>
+      <td class="num">4.2</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$20一次性购买Logo</td>
+      <td><a class="btn btn-sm" href="../tools/looka.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/galileo-ai.html">Galileo AI</a></td>
+      <td class="t-vendor">Galileo AI</td>
+      <td class="num">4.2</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Pro $16/月</td>
+      <td><a class="btn btn-sm" href="../tools/galileo-ai.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/uizard.html">Uizard</a></td>
+      <td class="t-vendor">Uizard</td>
+      <td class="num">4.2</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $12/月</td>
+      <td><a class="btn btn-sm" href="../tools/uizard.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/relume.html">Relume</a></td>
+      <td class="t-vendor">Relume</td>
+      <td class="num">4.2</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费额度 + 订阅制</td>
+      <td><a class="btn btn-sm" href="../tools/relume.html">看详情</a></td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/khroma.html">Khroma</a></td>
+      <td class="t-vendor">Khroma</td>
+      <td class="num">4.1</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费</td>
+      <td><a class="btn btn-sm" href="../tools/khroma.html">看详情</a></td>
+    </tr></tbody>
+  </table></div>
+</div>
+<div class="ad-slot"><b>广告位</b><span>分类页广告容器</span></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-links">
+    <a href="../index.html">首页</a>
+    <a href="../compare/pricing.html">定价对比表</a>
+    <a href="../rankings/free.html">免费工具榜</a>
+    <a href="../rankings/paid.html">付费工具榜</a>
+    <a href="../decisions/">选型指南</a>
+    <a href="../sitemap.xml">站点地图</a>
+  </div>
+  <p>AI超市 © 2026 · 收录 333 款主流AI工具 · 最近更新 2026-12-16 · 每日更新 · 拒绝套壳站</p>
+  <p>本站仅做工具收录和介绍，各工具版权归原作者所有；价格与功能以官网为准。</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>可灵(Kling) - 图像生成工具 | AI超市</title>
+<meta name="description" content="快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优秀。">
+<meta name="keywords" content="可灵(Kling),快手,图像生成,AI工具">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI超市">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="可灵(Kling) - 图像生成工具 | AI超市">
+<meta property="og:description" content="快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优秀。">
+<meta property="og:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hu-simida12.github.io/ai-supermarket/tools/可灵-kling.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="可灵(Kling) - 图像生成工具 | AI超市">
+<meta name="twitter:description" content="快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优秀。">
+<meta name="twitter:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<link rel="canonical" href="https://hu-simida12.github.io/ai-supermarket/tools/可灵-kling.html">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"可灵(Kling)","applicationCategory":"图像生成","operatingSystem":"Web","url":"https://hu-simida12.github.io/ai-supermarket/tools/可灵-kling.html","description":"快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优秀。","publisher":{"@type":"Organization","name":"快手"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.2,"bestRating":5,"ratingCount":84},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"免费 + 会员"},"featureList":"文生图、图生视频、中文理解好、亚洲风格、快速生成"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"可灵(Kling) 免费吗？","acceptedAnswer":{"@type":"Answer","text":"提供免费使用方式（免费版 / 免费额度 / 免费开源）。免费 + 会员"}},{"@type":"Question","name":"可灵(Kling) 适合做什么？","acceptedAnswer":{"@type":"Answer","text":"快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优秀。 主要能力包括：文生图、图生视频、中文理解好、亚洲风格。"}},{"@type":"Question","name":"可灵(Kling) 完全免费吗？","acceptedAnswer":{"@type":"Answer","text":"提供免费使用方式：免费 + 会员。若日常用量较大，建议同时了解其付费档位的价格与额度差异。"}},{"@type":"Question","name":"可灵(Kling) 的同类工具有哪些？","acceptedAnswer":{"@type":"Answer","text":"在本站「图像生成」分类页可横向对比同品类工具的评分、定价与免费情况。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hu-simida12.github.io/ai-supermarket/"},{"@type":"ListItem","position":2,"name":"图像生成","item":"https://hu-simida12.github.io/ai-supermarket/categories/image.html"},{"@type":"ListItem","position":3,"name":"可灵(Kling)","item":"https://hu-simida12.github.io/ai-supermarket/tools/可灵-kling.html"}]}]}</script>
+
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){t=document.createElement('div');t.id='__toast';
+      t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:11px 20px;border-radius:99px;font-size:.86rem;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center';
+      document.body.appendChild(t);}
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.opacity='0';},2200);
+  }
+  window.__toast=toast;
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea');ta.value=text;
+      ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);
+      ta.select();var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);ok?res():rej();
+    });
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-share],[data-copy],[data-qr]');if(!el)return;
+    var url=el.getAttribute('data-url')||location.href;
+    var title=el.getAttribute('data-title')||document.title;
+    if(el.hasAttribute('data-share')){
+      if(navigator.share){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      }else{
+        copy(title+' '+url).then(function(){toast('链接与文案已复制，粘贴到微信/抖音/信息即可');})
+        .catch(function(){toast('复制失败，请手动复制地址栏');});
+      }
+      return;
+    }
+    if(el.hasAttribute('data-copy')){
+      copy(url).then(function(){toast('✅ 链接已复制');}).catch(function(){toast('复制失败'));});
+      return;
+    }
+    if(el.hasAttribute('data-qr')){
+      var host=document.getElementById('__qrhost');
+      if(!host){host=document.createElement('div');host.id='__qrhost';
+        host.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px';
+        host.innerHTML='<div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;text-align:center;max-width:320px"><div id="__qrimg"></div><p style="color:#94a3b8;font-size:.82rem;margin-top:12px">扫码在手机上打开</p><button class="btn btn-sm" onclick="this.closest(\'#__qrhost\').remove()">关闭</button></div>';
+        document.body.appendChild(host);
+        host.addEventListener('click',function(ev){if(ev.target===host)host.remove();});}
+      var box=document.getElementById('__qrimg');box.innerHTML='';
+      if(window.QRCode){
+        new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }else{
+        box.innerHTML='<p style="color:#94a3b8;font-size:.8rem">二维码组件加载中…</p>';
+        setTimeout(function(){if(window.QRCode)new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});},600);
+      }
+    }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html">
+    <span class="logo-icon">🛒</span>
+    <span><span class="logo-t">AI超市</span><br><span class="logo-s">AI TOOLS MARKET</span></span>
+  </a>
+  <nav class="head-right">
+    <a class="btn btn-sm" href="../index.html">🏪 全部工具</a>
+    <a class="btn btn-sm" href="../compare/pricing.html">💰 定价对比</a>
+    <a class="btn btn-sm" href="../rankings/free.html">🆓 免费榜</a>
+    <a class="btn btn-sm" href="../rankings/paid.html">💎 付费榜</a>
+    <a class="btn btn-sm" href="../decisions/">🧭 选型指南</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="crumb"><a href="../">首页</a> › <a href="../categories/image.html">图像生成</a> › 可灵(Kling)</div>
+<div class="tool-hero">
+  <div class="ic">🎨</div>
+  <div style="flex:1;min-width:220px">
+    <h1>可灵(Kling)</h1>
+    <div class="vendor">快手 · 图像生成</div>
+    <div class="rate">★★★★☆ 4.2 / 5.0 <span class="tag tag-free">有免费版</span></div>
+    <div class="tags"><span class="tag">国产</span><span class="tag tag-free">免费</span><span class="tag tag-cat">图像生成</span></div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-primary" data-share data-title="可灵(Kling) · 快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优" data-url="https://hu-simida12.github.io/ai-supermarket/tools/可灵-kling.html">📤 分享此页</button>
+  <button class="btn" data-copy data-url="https://hu-simida12.github.io/ai-supermarket/tools/可灵-kling.html">🔗 复制链接</button>
+  <a class="btn" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Ftools%2F%E5%8F%AF%E7%81%B5-kling.html&title=%E5%8F%AF%E7%81%B5(Kling)%20%C2%B7%20%E5%BF%AB%E6%89%8B%E6%8E%A8%E5%87%BA%E7%9A%84AI%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90%E5%B9%B3%E5%8F%B0%EF%BC%8C%E6%94%AF%E6%8C%81%E6%96%87%E7%94%9F%E5%9B%BE%E5%92%8C%E5%9B%BE%E7%94%9F%E8%A7%86%E9%A2%91%EF%BC%8C%E5%9C%A8%E4%B8%AD%E6%96%87%E7%90%86%E8%A7%A3%E5%92%8C%E4%BA%9A%E6%B4%B2%E9%A3%8E%E6%A0%BC%E6%96%B9%E9%9D%A2%E8%A1%A8%E7%8E%B0%E4%BC%98" target="_blank" rel="noopener">📢 微博</a>
+  <a class="btn" href="https://www.douyin.com/search/%E5%8F%AF%E7%81%B5(Kling)%20%C2%B7%20%E5%BF%AB%E6%89%8B%E6%8E%A8%E5%87%BA%E7%9A%84AI%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90%E5%B9%B3%E5%8F%B0%EF%BC%8C%E6%94%AF%E6%8C%81%E6%96%87%E7%94%9F%E5%9B%BE%E5%92%8C%E5%9B%BE%E7%94%9F%E8%A7%86%E9%A2%91%EF%BC%8C%E5%9C%A8%E4%B8%AD%E6%96%87%E7%90%86%E8%A7%A3%E5%92%8C%E4%BA%9A%E6%B4%B2%E9%A3%8E%E6%A0%BC%E6%96%B9%E9%9D%A2%E8%A1%A8%E7%8E%B0%E4%BC%98" target="_blank" rel="noopener">🎵 抖音</a>
+  <a class="btn" href="sms:?body=%E5%8F%AF%E7%81%B5(Kling)%20%C2%B7%20%E5%BF%AB%E6%89%8B%E6%8E%A8%E5%87%BA%E7%9A%84AI%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90%E5%B9%B3%E5%8F%B0%EF%BC%8C%E6%94%AF%E6%8C%81%E6%96%87%E7%94%9F%E5%9B%BE%E5%92%8C%E5%9B%BE%E7%94%9F%E8%A7%86%E9%A2%91%EF%BC%8C%E5%9C%A8%E4%B8%AD%E6%96%87%E7%90%86%E8%A7%A3%E5%92%8C%E4%BA%9A%E6%B4%B2%E9%A3%8E%E6%A0%BC%E6%96%B9%E9%9D%A2%E8%A1%A8%E7%8E%B0%E4%BC%98%20https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Ftools%2F%E5%8F%AF%E7%81%B5-kling.html">💬 信息</a>
+  <button class="btn" data-qr data-url="https://hu-simida12.github.io/ai-supermarket/tools/可灵-kling.html">📱 二维码</button>
+</div>
+
+<div class="card">
+  <h2>📝 简介</h2>
+  <p>快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优秀。</p>
+</div>
+
+<div class="card">
+  <h2>💰 定价</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>档位</th><th>价格</th><th>说明</th></tr></thead>
+    <tbody><tr><td class="nowrap">免费版</td><td class="num nowrap">免费</td><td>可免费使用</td></tr><tr><td class="nowrap">会员版</td><td class="num nowrap">—</td><td>会员订阅制，价格以官网为准</td></tr></tbody>
+  </table></div>
+  <p class="note">价格为 2026-12-16 收录时的公开信息，随厂商调整而变化，请以官网最新价格为准。</p>
+</div>
+
+<div class="card">
+  <h2>✨ 核心功能</h2>
+  <ul class="feat"><li>文生图</li><li>图生视频</li><li>中文理解好</li><li>亚洲风格</li><li>快速生成</li></ul>
+</div>
+
+<div class="card">
+  <h2>🧭 选型结论：适合谁 / 不适合谁</h2>
+  <div class="decision">
+    <div class="dec-box good"><h4>✅ 适合</h4><ul><li>预算有限、想先试用再决策的场景</li><li>想先免费跑通流程再评估付费</li><li>需要中文界面或国内服务可用性的用户</li></ul></div>
+    <div class="dec-box bad"><h4>⚠️ 不适合</h4><ul><li>要求开箱即用、不愿再自行调参的场景</li></ul></div>
+  </div>
+  <p class="note">结论依据本站收录的公开信息（简介、核心功能、定价形态）推导，非厂商宣称，仅供缩小选择范围。</p>
+</div>
+
+<div class="card">
+  <h2>🔄 同类对比 · 图像生成</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>工具</th><th>评分</th><th>免费</th><th>定价</th></tr></thead>
+    <tbody><tr>
+      <td><a class="t-name" href="../tools/midjourney.html">Midjourney</a><div class="t-vendor">Midjourney Inc.</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Basic $10/月 + Standard $30</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/flux-3-image.html">FLUX 3 Image</a><div class="t-vendor">Black Forest Labs</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$0.041–$0.607/张</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/ideogram-4-5.html">Ideogram 4.5</a><div class="t-vendor">Ideogram</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$0.008–$0.22/张</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/dall-e-3.html">DALL·E 3</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">ChatGPT Plus包含 + API</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/gpt-image-2-5.html">GPT Image 2.5</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">API按量计费 + ChatGPT包含</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/seedream-5-0.html">Seedream 5.0</a><div class="t-vendor">字节跳动</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">API按量计费 + 免费额度</td>
+    </tr></tbody>
+  </table></div>
+</div>
+
+<div class="card">
+  <h2>❓ 常见问题</h2>
+  <div class="faq-item"><div class="faq-q">可灵(Kling) 免费吗？</div><div class="faq-a">提供免费使用方式（免费版 / 免费额度 / 免费开源）。免费 + 会员</div></div><div class="faq-item"><div class="faq-q">可灵(Kling) 适合做什么？</div><div class="faq-a">快手推出的AI视觉生成平台，支持文生图和图生视频，在中文理解和亚洲风格方面表现优秀。 主要能力包括：文生图、图生视频、中文理解好、亚洲风格。</div></div><div class="faq-item"><div class="faq-q">可灵(Kling) 完全免费吗？</div><div class="faq-a">提供免费使用方式：免费 + 会员。若日常用量较大，建议同时了解其付费档位的价格与额度差异。</div></div><div class="faq-item"><div class="faq-q">可灵(Kling) 的同类工具有哪些？</div><div class="faq-a">在本站「图像生成」分类页可横向对比同品类工具的评分、定价与免费情况。</div></div>
+</div>
+
+<div class="card">
+  <h2>🔗 官方入口</h2>
+  <a class="btn btn-primary" href="https://kling.kuaishou.com" target="_blank" rel="noopener nofollow">🔗 访问 可灵(Kling) 官网</a>
+  <p class="note">本站仅做工具收录和介绍，各工具版权归原作者所有。官网内容与本站无关。</p>
+</div>
+
+<div class="ad-slot"><b>广告位</b><span>此处预留广告容器（可放置工具厂商推广）</span></div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-links">
+    <a href="../index.html">首页</a>
+    <a href="../compare/pricing.html">定价对比表</a>
+    <a href="../rankings/free.html">免费工具榜</a>
+    <a href="../rankings/paid.html">付费工具榜</a>
+    <a href="../decisions/">选型指南</a>
+    <a href="../sitemap.xml">站点地图</a>
+  </div>
+  <p>AI超市 © 2026 · 收录 333 款主流AI工具 · 最近更新 2026-12-16 · 每日更新 · 拒绝套壳站</p>
+  <p>本站仅做工具收录和介绍，各工具版权归原作者所有；价格与功能以官网为准。</p>
+</div></footer>
+</body>
+</html>

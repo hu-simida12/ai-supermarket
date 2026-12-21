@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>微信AI搜索 - AI搜索研究工具 | AI超市</title>
+<meta name="description" content="微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。">
+<meta name="keywords" content="微信AI搜索,腾讯,AI搜索研究,AI工具">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI超市">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="微信AI搜索 - AI搜索研究工具 | AI超市">
+<meta property="og:description" content="微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。">
+<meta property="og:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hu-simida12.github.io/ai-supermarket/tools/微信ai搜索.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="微信AI搜索 - AI搜索研究工具 | AI超市">
+<meta name="twitter:description" content="微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。">
+<meta name="twitter:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<link rel="canonical" href="https://hu-simida12.github.io/ai-supermarket/tools/微信ai搜索.html">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"微信AI搜索","applicationCategory":"AI搜索研究","operatingSystem":"Web","url":"https://hu-simida12.github.io/ai-supermarket/tools/微信ai搜索.html","description":"微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。","publisher":{"@type":"Organization","name":"腾讯"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.2,"bestRating":5,"ratingCount":84},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"免费"},"featureList":"微信生态、公众号搜索、视频号检索、智能问答、社交内容"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"微信AI搜索 免费吗？","acceptedAnswer":{"@type":"Answer","text":"提供免费使用方式（免费版 / 免费额度 / 免费开源）。免费"}},{"@type":"Question","name":"微信AI搜索 适合做什么？","acceptedAnswer":{"@type":"Answer","text":"微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。 主要能力包括：微信生态、公众号搜索、视频号检索、智能问答。"}},{"@type":"Question","name":"微信AI搜索 完全免费吗？","acceptedAnswer":{"@type":"Answer","text":"提供免费使用方式：免费。若日常用量较大，建议同时了解其付费档位的价格与额度差异。"}},{"@type":"Question","name":"微信AI搜索 的同类工具有哪些？","acceptedAnswer":{"@type":"Answer","text":"在本站「AI搜索研究」分类页可横向对比同品类工具的评分、定价与免费情况。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hu-simida12.github.io/ai-supermarket/"},{"@type":"ListItem","position":2,"name":"AI搜索研究","item":"https://hu-simida12.github.io/ai-supermarket/categories/search.html"},{"@type":"ListItem","position":3,"name":"微信AI搜索","item":"https://hu-simida12.github.io/ai-supermarket/tools/微信ai搜索.html"}]}]}</script>
+
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){t=document.createElement('div');t.id='__toast';
+      t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:11px 20px;border-radius:99px;font-size:.86rem;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center';
+      document.body.appendChild(t);}
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.opacity='0';},2200);
+  }
+  window.__toast=toast;
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea');ta.value=text;
+      ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);
+      ta.select();var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);ok?res():rej();
+    });
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-share],[data-copy],[data-qr]');if(!el)return;
+    var url=el.getAttribute('data-url')||location.href;
+    var title=el.getAttribute('data-title')||document.title;
+    if(el.hasAttribute('data-share')){
+      if(navigator.share){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      }else{
+        copy(title+' '+url).then(function(){toast('链接与文案已复制，粘贴到微信/抖音/信息即可');})
+        .catch(function(){toast('复制失败，请手动复制地址栏');});
+      }
+      return;
+    }
+    if(el.hasAttribute('data-copy')){
+      copy(url).then(function(){toast('✅ 链接已复制');}).catch(function(){toast('复制失败'));});
+      return;
+    }
+    if(el.hasAttribute('data-qr')){
+      var host=document.getElementById('__qrhost');
+      if(!host){host=document.createElement('div');host.id='__qrhost';
+        host.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px';
+        host.innerHTML='<div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;text-align:center;max-width:320px"><div id="__qrimg"></div><p style="color:#94a3b8;font-size:.82rem;margin-top:12px">扫码在手机上打开</p><button class="btn btn-sm" onclick="this.closest(\'#__qrhost\').remove()">关闭</button></div>';
+        document.body.appendChild(host);
+        host.addEventListener('click',function(ev){if(ev.target===host)host.remove();});}
+      var box=document.getElementById('__qrimg');box.innerHTML='';
+      if(window.QRCode){
+        new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }else{
+        box.innerHTML='<p style="color:#94a3b8;font-size:.8rem">二维码组件加载中…</p>';
+        setTimeout(function(){if(window.QRCode)new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});},600);
+      }
+    }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html">
+    <span class="logo-icon">🛒</span>
+    <span><span class="logo-t">AI超市</span><br><span class="logo-s">AI TOOLS MARKET</span></span>
+  </a>
+  <nav class="head-right">
+    <a class="btn btn-sm" href="../index.html">🏪 全部工具</a>
+    <a class="btn btn-sm" href="../compare/pricing.html">💰 定价对比</a>
+    <a class="btn btn-sm" href="../rankings/free.html">🆓 免费榜</a>
+    <a class="btn btn-sm" href="../rankings/paid.html">💎 付费榜</a>
+    <a class="btn btn-sm" href="../decisions/">🧭 选型指南</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="crumb"><a href="../">首页</a> › <a href="../categories/search.html">AI搜索研究</a> › 微信AI搜索</div>
+<div class="tool-hero">
+  <div class="ic">🔬</div>
+  <div style="flex:1;min-width:220px">
+    <h1>微信AI搜索</h1>
+    <div class="vendor">腾讯 · AI搜索研究</div>
+    <div class="rate">★★★★☆ 4.2 / 5.0 <span class="tag tag-free">有免费版</span></div>
+    <div class="tags"><span class="tag">国产</span><span class="tag">搜索</span><span class="tag tag-free">免费</span><span class="tag tag-cat">AI搜索研究</span></div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-primary" data-share data-title="微信AI搜索 · 微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。" data-url="https://hu-simida12.github.io/ai-supermarket/tools/微信ai搜索.html">📤 分享此页</button>
+  <button class="btn" data-copy data-url="https://hu-simida12.github.io/ai-supermarket/tools/微信ai搜索.html">🔗 复制链接</button>
+  <a class="btn" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Ftools%2F%E5%BE%AE%E4%BF%A1ai%E6%90%9C%E7%B4%A2.html&title=%E5%BE%AE%E4%BF%A1AI%E6%90%9C%E7%B4%A2%20%C2%B7%20%E5%BE%AE%E4%BF%A1%E5%86%85%E7%BD%AEAI%E6%90%9C%E7%B4%A2%E5%8A%9F%E8%83%BD%EF%BC%8C%E6%95%B4%E5%90%88%E5%85%AC%E4%BC%97%E5%8F%B7%E3%80%81%E8%A7%86%E9%A2%91%E5%8F%B7%E7%AD%89%E5%86%85%E5%AE%B9%EF%BC%8C%E6%8F%90%E4%BE%9B%E6%99%BA%E8%83%BD%E9%97%AE%E7%AD%94%E5%92%8C%E4%BF%A1%E6%81%AF%E6%A3%80%E7%B4%A2%E3%80%82" target="_blank" rel="noopener">📢 微博</a>
+  <a class="btn" href="https://www.douyin.com/search/%E5%BE%AE%E4%BF%A1AI%E6%90%9C%E7%B4%A2%20%C2%B7%20%E5%BE%AE%E4%BF%A1%E5%86%85%E7%BD%AEAI%E6%90%9C%E7%B4%A2%E5%8A%9F%E8%83%BD%EF%BC%8C%E6%95%B4%E5%90%88%E5%85%AC%E4%BC%97%E5%8F%B7%E3%80%81%E8%A7%86%E9%A2%91%E5%8F%B7%E7%AD%89%E5%86%85%E5%AE%B9%EF%BC%8C%E6%8F%90%E4%BE%9B%E6%99%BA%E8%83%BD%E9%97%AE%E7%AD%94%E5%92%8C%E4%BF%A1%E6%81%AF%E6%A3%80%E7%B4%A2%E3%80%82" target="_blank" rel="noopener">🎵 抖音</a>
+  <a class="btn" href="sms:?body=%E5%BE%AE%E4%BF%A1AI%E6%90%9C%E7%B4%A2%20%C2%B7%20%E5%BE%AE%E4%BF%A1%E5%86%85%E7%BD%AEAI%E6%90%9C%E7%B4%A2%E5%8A%9F%E8%83%BD%EF%BC%8C%E6%95%B4%E5%90%88%E5%85%AC%E4%BC%97%E5%8F%B7%E3%80%81%E8%A7%86%E9%A2%91%E5%8F%B7%E7%AD%89%E5%86%85%E5%AE%B9%EF%BC%8C%E6%8F%90%E4%BE%9B%E6%99%BA%E8%83%BD%E9%97%AE%E7%AD%94%E5%92%8C%E4%BF%A1%E6%81%AF%E6%A3%80%E7%B4%A2%E3%80%82%20https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Ftools%2F%E5%BE%AE%E4%BF%A1ai%E6%90%9C%E7%B4%A2.html">💬 信息</a>
+  <button class="btn" data-qr data-url="https://hu-simida12.github.io/ai-supermarket/tools/微信ai搜索.html">📱 二维码</button>
+</div>
+
+<div class="card">
+  <h2>📝 简介</h2>
+  <p>微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。</p>
+</div>
+
+<div class="card">
+  <h2>💰 定价</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>档位</th><th>价格</th><th>说明</th></tr></thead>
+    <tbody><tr><td class="nowrap">免费版</td><td class="num nowrap">免费</td><td>可免费使用</td></tr></tbody>
+  </table></div>
+  <p class="note">价格为 2026-12-16 收录时的公开信息，随厂商调整而变化，请以官网最新价格为准。</p>
+</div>
+
+<div class="card">
+  <h2>✨ 核心功能</h2>
+  <ul class="feat"><li>微信生态</li><li>公众号搜索</li><li>视频号检索</li><li>智能问答</li><li>社交内容</li></ul>
+</div>
+
+<div class="card">
+  <h2>🧭 选型结论：适合谁 / 不适合谁</h2>
+  <div class="decision">
+    <div class="dec-box good"><h4>✅ 适合</h4><ul><li>预算有限、想先试用再决策的场景</li><li>想先免费跑通流程再评估付费</li><li>需要中文界面或国内服务可用性的用户</li></ul></div>
+    <div class="dec-box bad"><h4>⚠️ 不适合</h4><ul><li>要求开箱即用、不愿再自行调参的场景</li></ul></div>
+  </div>
+  <p class="note">结论依据本站收录的公开信息（简介、核心功能、定价形态）推导，非厂商宣称，仅供缩小选择范围。</p>
+</div>
+
+<div class="card">
+  <h2>🔄 同类对比 · AI搜索研究</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>工具</th><th>评分</th><th>免费</th><th>定价</th></tr></thead>
+    <tbody><tr>
+      <td><a class="t-name" href="../tools/perplexity-ai.html">Perplexity AI</a><div class="t-vendor">Perplexity</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/notebooklm.html">NotebookLM</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/kagi.html">Kagi</a><div class="t-vendor">Kagi</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$5/月（300次搜索）起</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/perplexity-comet.html">Perplexity Comet</a><div class="t-vendor">Perplexity</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/google-ai-mode.html">Google AI Mode</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Google AI Pro $19.99/</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/秘塔ai搜索.html">秘塔AI搜索</a><div class="t-vendor">秘塔科技</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费</td>
+    </tr></tbody>
+  </table></div>
+</div>
+
+<div class="card">
+  <h2>❓ 常见问题</h2>
+  <div class="faq-item"><div class="faq-q">微信AI搜索 免费吗？</div><div class="faq-a">提供免费使用方式（免费版 / 免费额度 / 免费开源）。免费</div></div><div class="faq-item"><div class="faq-q">微信AI搜索 适合做什么？</div><div class="faq-a">微信内置AI搜索功能，整合公众号、视频号等内容，提供智能问答和信息检索。 主要能力包括：微信生态、公众号搜索、视频号检索、智能问答。</div></div><div class="faq-item"><div class="faq-q">微信AI搜索 完全免费吗？</div><div class="faq-a">提供免费使用方式：免费。若日常用量较大，建议同时了解其付费档位的价格与额度差异。</div></div><div class="faq-item"><div class="faq-q">微信AI搜索 的同类工具有哪些？</div><div class="faq-a">在本站「AI搜索研究」分类页可横向对比同品类工具的评分、定价与免费情况。</div></div>
+</div>
+
+<div class="card">
+  <h2>🔗 官方入口</h2>
+  <a class="btn btn-primary" href="https://weixin.qq.com" target="_blank" rel="noopener nofollow">🔗 访问 微信AI搜索 官网</a>
+  <p class="note">本站仅做工具收录和介绍，各工具版权归原作者所有。官网内容与本站无关。</p>
+</div>
+
+<div class="ad-slot"><b>广告位</b><span>此处预留广告容器（可放置工具厂商推广）</span></div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-links">
+    <a href="../index.html">首页</a>
+    <a href="../compare/pricing.html">定价对比表</a>
+    <a href="../rankings/free.html">免费工具榜</a>
+    <a href="../rankings/paid.html">付费工具榜</a>
+    <a href="../decisions/">选型指南</a>
+    <a href="../sitemap.xml">站点地图</a>
+  </div>
+  <p>AI超市 © 2026 · 收录 333 款主流AI工具 · 最近更新 2026-12-16 · 每日更新 · 拒绝套壳站</p>
+  <p>本站仅做工具收录和介绍，各工具版权归原作者所有；价格与功能以官网为准。</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI工具定价对比表（333款）| AI超市</title>
+<meta name="description" content="AI超市全站 333 款 AI 工具价格横向对比：免费工具与付费工具最低月付价格一览，帮你按预算选型。">
+<meta name="keywords" content="AI工具价格,AI工具定价对比,免费AI工具,AI工具收费">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI超市">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="AI工具定价对比表（333款）| AI超市">
+<meta property="og:description" content="AI超市全站 333 款 AI 工具价格横向对比：免费工具与付费工具最低月付价格一览，帮你按预算选型。">
+<meta property="og:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hu-simida12.github.io/ai-supermarket/compare/pricing.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI工具定价对比表（333款）| AI超市">
+<meta name="twitter:description" content="AI超市全站 333 款 AI 工具价格横向对比：免费工具与付费工具最低月付价格一览，帮你按预算选型。">
+<meta name="twitter:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<link rel="canonical" href="https://hu-simida12.github.io/ai-supermarket/compare/pricing.html">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"AI超市 AI工具定价对比表","description":"AI超市收录的 333 款 AI 工具价格对比，含免费与付费分类。","url":"https://hu-simida12.github.io/ai-supermarket/compare/pricing.html","creator":{"@type":"Organization","name":"AI超市"},"dateModified":"2026-12-16","variableMeasured":"定价","distribution":{"@type":"DataDownload","encodingFormat":"text/html","contentUrl":"https://hu-simida12.github.io/ai-supermarket/compare/pricing.html"}}</script>
+
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){t=document.createElement('div');t.id='__toast';
+      t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:11px 20px;border-radius:99px;font-size:.86rem;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center';
+      document.body.appendChild(t);}
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.opacity='0';},2200);
+  }
+  window.__toast=toast;
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea');ta.value=text;
+      ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);
+      ta.select();var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);ok?res():rej();
+    });
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-share],[data-copy],[data-qr]');if(!el)return;
+    var url=el.getAttribute('data-url')||location.href;
+    var title=el.getAttribute('data-title')||document.title;
+    if(el.hasAttribute('data-share')){
+      if(navigator.share){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      }else{
+        copy(title+' '+url).then(function(){toast('链接与文案已复制，粘贴到微信/抖音/信息即可');})
+        .catch(function(){toast('复制失败，请手动复制地址栏');});
+      }
+      return;
+    }
+    if(el.hasAttribute('data-copy')){
+      copy(url).then(function(){toast('✅ 链接已复制');}).catch(function(){toast('复制失败'));});
+      return;
+    }
+    if(el.hasAttribute('data-qr')){
+      var host=document.getElementById('__qrhost');
+      if(!host){host=document.createElement('div');host.id='__qrhost';
+        host.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px';
+        host.innerHTML='<div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;text-align:center;max-width:320px"><div id="__qrimg"></div><p style="color:#94a3b8;font-size:.82rem;margin-top:12px">扫码在手机上打开</p><button class="btn btn-sm" onclick="this.closest(\'#__qrhost\').remove()">关闭</button></div>';
+        document.body.appendChild(host);
+        host.addEventListener('click',function(ev){if(ev.target===host)host.remove();});}
+      var box=document.getElementById('__qrimg');box.innerHTML='';
+      if(window.QRCode){
+        new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }else{
+        box.innerHTML='<p style="color:#94a3b8;font-size:.8rem">二维码组件加载中…</p>';
+        setTimeout(function(){if(window.QRCode)new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});},600);
+      }
+    }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html">
+    <span class="logo-icon">🛒</span>
+    <span><span class="logo-t">AI超市</span><br><span class="logo-s">AI TOOLS MARKET</span></span>
+  </a>
+  <nav class="head-right">
+    <a class="btn btn-sm" href="../index.html">🏪 全部工具</a>
+    <a class="btn btn-sm" href="../compare/pricing.html">💰 定价对比</a>
+    <a class="btn btn-sm" href="../rankings/free.html">🆓 免费榜</a>
+    <a class="btn btn-sm" href="../rankings/paid.html">💎 付费榜</a>
+    <a class="btn btn-sm" href="../decisions/">🧭 选型指南</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="crumb"><a href="../">首页</a> › 定价对比表</div>
+<div class="page-hero">
+  <h1>💰 全站 AI 工具定价对比表</h1>
+  <p>333 款工具的价格横向对比：免费版排在最前，付费工具按最低月付价格从低到高，「—」表示按量计费或企业定制（价格不固定）。价格收录自 2026-12-16 的公开信息，随时可能调整。</p>
+  <div class="badge-row">
+    <span class="stat-pill">总收录 <b>333</b></span>
+    <span class="stat-pill">有免费版 <b>220</b></span>
+    <span class="stat-pill">纯付费 <b>113</b></span>
+    <span class="stat-pill">最近更新 <b>2026-12-16</b></span>
+  </div>
+</div>
+<div class="actions">
+  <button class="btn btn-primary" data-share data-title="AI超市 · 全站AI工具定价对比表（333款）" data-url="https://hu-simida12.github.io/ai-supermarket/compare/pricing.html">📤 分享此页</button>
+  <button class="btn" data-copy data-url="https://hu-simida12.github.io/ai-supermarket/compare/pricing.html">🔗 复制链接</button>
+  <a class="btn" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Fcompare%2Fpricing.html&title=AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E5%85%A8%E7%AB%99AI%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%BB%B7%E5%AF%B9%E6%AF%94%E8%A1%A8%EF%BC%88333%E6%AC%BE%EF%BC%89" target="_blank" rel="noopener">📢 微博</a>
+  <a class="btn" href="https://www.douyin.com/search/AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E5%85%A8%E7%AB%99AI%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%BB%B7%E5%AF%B9%E6%AF%94%E8%A1%A8%EF%BC%88333%E6%AC%BE%EF%BC%89" target="_blank" rel="noopener">🎵 抖音</a>
+  <a class="btn" href="sms:?body=AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E5%85%A8%E7%AB%99AI%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%BB%B7%E5%AF%B9%E6%AF%94%E8%A1%A8%EF%BC%88333%E6%AC%BE%EF%BC%89%20https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Fcompare%2Fpricing.html">💬 信息</a>
+  <button class="btn" data-qr data-url="https://hu-simida12.github.io/ai-supermarket/compare/pricing.html">📱 二维码</button>
+</div>
+<div class="card">
+  <h2>📊 全部工具价格一览</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>工具</th><th>厂商</th><th>分类</th><th>免费</th><th>最低月付</th><th>定价原文</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/immersive-translate.html">Immersive Translate</a></td>
+      <td class="t-vendor">沉浸式翻译</td>
+      <td class="nowrap"><span class="tag">翻译与本地化</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$4.99</td>
+      <td>免费 + Pro $4.99/月</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/google-flow.html">Google Flow</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$4.99</td>
+      <td>免费额度 + Google AI订阅约$4.99/月</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/lune.html">Lune</a></td>
+      <td class="t-vendor">Lune</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$4.99</td>
+      <td>免费10次/日 + Pro $4.99/月</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/elevenlabs.html">ElevenLabs</a></td>
+      <td class="t-vendor">ElevenLabs</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$5</td>
+      <td>免费 + Starter $5/月</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/d-id.html">D-ID</a></td>
+      <td class="t-vendor">D-ID</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$5.99</td>
+      <td>免费试用 + $5.99/月起</td>
+    </tr><tr>
+      <td class="num">6</td>
+      <td><a class="t-name" href="../tools/clockwise.html">Clockwise</a></td>
+      <td class="t-vendor">Clockwise</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$6</td>
+      <td>免费 + Pro $6/月</td>
+    </tr><tr>
+      <td class="num">7</td>
+      <td><a class="t-name" href="../tools/duolingo.html">Duolingo</a></td>
+      <td class="t-vendor">Duolingo</td>
+      <td class="nowrap"><span class="tag">教育学习</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$6.99</td>
+      <td>免费 + Super $6.99/月</td>
+    </tr><tr>
+      <td class="num">8</td>
+      <td><a class="t-name" href="../tools/hubspot-breeze.html">HubSpot Breeze</a></td>
+      <td class="t-vendor">HubSpot</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$7</td>
+      <td>免费CRM + Starter约$7/席位/月起 + 积分计费</td>
+    </tr><tr>
+      <td class="num">9</td>
+      <td><a class="t-name" href="../tools/quizlet.html">Quizlet</a></td>
+      <td class="t-vendor">Quizlet</td>
+      <td class="nowrap"><span class="tag">教育学习</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$7.99</td>
+      <td>免费 + Plus $7.99/月</td>
+    </tr><tr>
+      <td class="num">10</td>
+      <td><a class="t-name" href="../tools/krisp.html">Krisp</a></td>
+      <td class="t-vendor">Krisp</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$8</td>
+      <td>免费额度 + $8/月起</td>
+    </tr><tr>
+      <td class="num">11</td>
+      <td><a class="t-name" href="../tools/可灵-kling-4-0.html">可灵(Kling) 4.0</a></td>
+      <td class="t-vendor">快手</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$8.8</td>
+      <td>免费积分 + $8.80/月起</td>
+    </tr><tr>
+      <td class="num">12</td>
+      <td><a class="t-name" href="../tools/deepl.html">DeepL</a></td>
+      <td class="t-vendor">DeepL</td>
+      <td class="nowrap"><span class="tag">翻译与本地化</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$8.99</td>
+      <td>免费 + Pro $8.99/月</td>
+    </tr><tr>
+      <td class="num">13</td>
+      <td><a class="t-name" href="../tools/rytr.html">Rytr</a></td>
+      <td class="t-vendor">Rytr</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9</td>
+      <td>免费 + Saver $9/月</td>
+    </tr><tr>
+      <td class="num">14</td>
+      <td><a class="t-name" href="../tools/make.html">Make</a></td>
+      <td class="t-vendor">Make (Integromat)</td>
+      <td class="nowrap"><span class="tag">自动化与无代码</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9</td>
+      <td>免费 + Core $9/月</td>
+    </tr><tr>
+      <td class="num">15</td>
+      <td><a class="t-name" href="../tools/krea.html">Krea</a></td>
+      <td class="t-vendor">Krea</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9</td>
+      <td>免费100计算单元/日 + $9/月起</td>
+    </tr><tr>
+      <td class="num">16</td>
+      <td><a class="t-name" href="../tools/quillbot.html">QuillBot</a></td>
+      <td class="t-vendor">QuillBot</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9.95</td>
+      <td>免费 + Premium约$9.95/月</td>
+    </tr><tr>
+      <td class="num">17</td>
+      <td><a class="t-name" href="../tools/pixelcut.html">Pixelcut</a></td>
+      <td class="t-vendor">Pixelcut</td>
+      <td class="nowrap"><span class="tag">图像编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9.99</td>
+      <td>免费 + Pro $9.99/月</td>
+    </tr><tr>
+      <td class="num">18</td>
+      <td><a class="t-name" href="../tools/photoroom.html">Photoroom</a></td>
+      <td class="t-vendor">Photoroom</td>
+      <td class="nowrap"><span class="tag">图像编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9.99</td>
+      <td>免费 + Pro $9.99/月</td>
+    </tr><tr>
+      <td class="num">19</td>
+      <td><a class="t-name" href="../tools/character-ai.html">Character.AI</a></td>
+      <td class="t-vendor">Character Technologies</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9.99</td>
+      <td>免费 + c.ai+ $9.99/月</td>
+    </tr><tr>
+      <td class="num">20</td>
+      <td><a class="t-name" href="../tools/microsoft-copilot.html">Microsoft Copilot</a></td>
+      <td class="t-vendor">微软</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9.99</td>
+      <td>免费起 + Microsoft 365订阅（约$9.99/月起）</td>
+    </tr><tr>
+      <td class="num">21</td>
+      <td><a class="t-name" href="../tools/duck-ai.html">Duck.ai</a></td>
+      <td class="t-vendor">DuckDuckGo</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$9.99</td>
+      <td>免费（Plus $9.99/月）</td>
+    </tr><tr>
+      <td class="num">22</td>
+      <td><a class="t-name" href="../tools/可灵-kling-视频.html">可灵(Kling)视频</a></td>
+      <td class="t-vendor">快手</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$10</td>
+      <td>免费66积分/日 + Standard $10/月 + Pro $37/月</td>
+    </tr><tr>
+      <td class="num">23</td>
+      <td><a class="t-name" href="../tools/suno-ai.html">Suno AI</a></td>
+      <td class="t-vendor">Suno</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$10</td>
+      <td>免费 + Pro $10/月</td>
+    </tr><tr>
+      <td class="num">24</td>
+      <td><a class="t-name" href="../tools/gamma.html">Gamma</a></td>
+      <td class="t-vendor">Gamma</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$10</td>
+      <td>免费 + Plus $10/月</td>
+    </tr><tr>
+      <td class="num">25</td>
+      <td><a class="t-name" href="../tools/power-bi.html">Power BI</a></td>
+      <td class="t-vendor">Microsoft</td>
+      <td class="nowrap"><span class="tag">数据分析与BI</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$10</td>
+      <td>免费 + Pro $10/月</td>
+    </tr><tr>
+      <td class="num">26</td>
+      <td><a class="t-name" href="../tools/consensus.html">Consensus</a></td>
+      <td class="t-vendor">Consensus</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$11.99</td>
+      <td>免费 + Pro $11.99/月</td>
+    </tr><tr>
+      <td class="num">27</td>
+      <td><a class="t-name" href="../tools/grammarly.html">Grammarly</a></td>
+      <td class="t-vendor">Grammarly</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12</td>
+      <td>免费 + Premium $12/月</td>
+    </tr><tr>
+      <td class="num">28</td>
+      <td><a class="t-name" href="../tools/figma-ai.html">Figma AI</a></td>
+      <td class="t-vendor">Figma</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12</td>
+      <td>免费 + Pro $12/月</td>
+    </tr><tr>
+      <td class="num">29</td>
+      <td><a class="t-name" href="../tools/leonardo-ai.html">Leonardo AI</a></td>
+      <td class="t-vendor">Leonardo AI</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12</td>
+      <td>免费 + Pro $12/月</td>
+    </tr><tr>
+      <td class="num">30</td>
+      <td><a class="t-name" href="../tools/uizard.html">Uizard</a></td>
+      <td class="t-vendor">Uizard</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12</td>
+      <td>免费 + Pro $12/月</td>
+    </tr><tr>
+      <td class="num">31</td>
+      <td><a class="t-name" href="../tools/elicit.html">Elicit</a></td>
+      <td class="t-vendor">Ought</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12</td>
+      <td>免费 + Plus $12/月</td>
+    </tr><tr>
+      <td class="num">32</td>
+      <td><a class="t-name" href="../tools/recraft.html">Recraft</a></td>
+      <td class="t-vendor">Recraft</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12</td>
+      <td>免费 + Pro $12/月</td>
+    </tr><tr>
+      <td class="num">33</td>
+      <td><a class="t-name" href="../tools/coderabbit.html">CodeRabbit</a></td>
+      <td class="t-vendor">CodeRabbit</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12</td>
+      <td>免费额度 + Pro $12/月起</td>
+    </tr><tr>
+      <td class="num">34</td>
+      <td><a class="t-name" href="../tools/canva.html">Canva</a></td>
+      <td class="t-vendor">Canva</td>
+      <td class="nowrap"><span class="tag">图像编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$12.99</td>
+      <td>免费 + Pro $12.99/月</td>
+    </tr><tr>
+      <td class="num">35</td>
+      <td><a class="t-name" href="../tools/granola.html">Granola</a></td>
+      <td class="t-vendor">Granola</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$14</td>
+      <td>免费版 + Business $14/用户/月</td>
+    </tr><tr>
+      <td class="num">36</td>
+      <td><a class="t-name" href="../tools/mem.html">Mem</a></td>
+      <td class="t-vendor">Mem</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$14.99</td>
+      <td>免费 + Mem X $14.99/月</td>
+    </tr><tr>
+      <td class="num">37</td>
+      <td><a class="t-name" href="../tools/brave-search-plus-leo.html">Brave Search + Leo</a></td>
+      <td class="t-vendor">Brave</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$14.99</td>
+      <td>免费 + Leo Premium $14.99/月</td>
+    </tr><tr>
+      <td class="num">38</td>
+      <td><a class="t-name" href="../tools/aiva.html">AIVA</a></td>
+      <td class="t-vendor">AIVA</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$15</td>
+      <td>免费 + Pro €15/月</td>
+    </tr><tr>
+      <td class="num">39</td>
+      <td><a class="t-name" href="../tools/windsurf.html">Windsurf</a></td>
+      <td class="t-vendor">Codeium</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$15</td>
+      <td>免费 + Pro $15/月</td>
+    </tr><tr>
+      <td class="num">40</td>
+      <td><a class="t-name" href="../tools/codeium.html">Codeium</a></td>
+      <td class="t-vendor">Codeium</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$15</td>
+      <td>免费 + Pro $15/月</td>
+    </tr><tr>
+      <td class="num">41</td>
+      <td><a class="t-name" href="../tools/bardeen.html">Bardeen</a></td>
+      <td class="t-vendor">Bardeen</td>
+      <td class="nowrap"><span class="tag">自动化与无代码</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$15</td>
+      <td>免费 + Pro $15/月</td>
+    </tr><tr>
+      <td class="num">42</td>
+      <td><a class="t-name" href="../tools/pdf-ai.html">PDF.ai</a></td>
+      <td class="t-vendor">PDF.ai</td>
+      <td class="nowrap"><span class="tag">PDF与文档处理</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$15</td>
+      <td>免费 + Pro $15/月</td>
+    </tr><tr>
+      <td class="num">43</td>
+      <td><a class="t-name" href="../tools/tome.html">Tome</a></td>
+      <td class="t-vendor">Tome</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$16</td>
+      <td>免费 + Pro $16/月</td>
+    </tr><tr>
+      <td class="num">44</td>
+      <td><a class="t-name" href="../tools/fathom.html">Fathom</a></td>
+      <td class="t-vendor">Fathom</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$16</td>
+      <td>免费永久 + Premium $16/用户/月（年付）</td>
+    </tr><tr>
+      <td class="num">45</td>
+      <td><a class="t-name" href="../tools/otter-ai.html">Otter.ai</a></td>
+      <td class="t-vendor">Otter.ai</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$16.99</td>
+      <td>免费 + Pro $16.99/月</td>
+    </tr><tr>
+      <td class="num">46</td>
+      <td><a class="t-name" href="../tools/fireflies-ai.html">Fireflies.ai</a></td>
+      <td class="t-vendor">Fireflies</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$18</td>
+      <td>免费 + Pro $18/月</td>
+    </tr><tr>
+      <td class="num">47</td>
+      <td><a class="t-name" href="../tools/writesonic.html">Writesonic</a></td>
+      <td class="t-vendor">Writesonic</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19</td>
+      <td>免费 + Pro $19/月</td>
+    </tr><tr>
+      <td class="num">48</td>
+      <td><a class="t-name" href="../tools/taskade.html">Taskade</a></td>
+      <td class="t-vendor">Taskade</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19</td>
+      <td>免费 + Pro $19/月</td>
+    </tr><tr>
+      <td class="num">49</td>
+      <td><a class="t-name" href="../tools/amazon-q-developer.html">Amazon Q Developer</a></td>
+      <td class="t-vendor">AWS</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19</td>
+      <td>免费额度 + Pro约$19/用户/月</td>
+    </tr><tr>
+      <td class="num">50</td>
+      <td><a class="t-name" href="../tools/gemini-code-assist.html">Gemini Code Assist</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19</td>
+      <td>个人免费版 + Standard $19/用户/月（年付）</td>
+    </tr><tr>
+      <td class="num">51</td>
+      <td><a class="t-name" href="../tools/gemini.html">Gemini</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19.99</td>
+      <td>免费 + Advanced $19.99/月</td>
+    </tr><tr>
+      <td class="num">52</td>
+      <td><a class="t-name" href="../tools/zapier.html">Zapier</a></td>
+      <td class="t-vendor">Zapier</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19.99</td>
+      <td>免费 + Starter $19.99/月</td>
+    </tr><tr>
+      <td class="num">53</td>
+      <td><a class="t-name" href="../tools/poe.html">Poe</a></td>
+      <td class="t-vendor">Quora</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19.99</td>
+      <td>免费 + $19.99/月</td>
+    </tr><tr>
+      <td class="num">54</td>
+      <td><a class="t-name" href="../tools/chatpdf.html">ChatPDF</a></td>
+      <td class="t-vendor">ChatPDF</td>
+      <td class="nowrap"><span class="tag">PDF与文档处理</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19.99</td>
+      <td>免费 + Plus $19.99/月</td>
+    </tr><tr>
+      <td class="num">55</td>
+      <td><a class="t-name" href="../tools/google-ai-mode.html">Google AI Mode</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$19.99</td>
+      <td>免费 + Google AI Pro $19.99/月</td>
+    </tr><tr>
+      <td class="num">56</td>
+      <td><a class="t-name" href="../tools/chatgpt.html">ChatGPT</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Plus $20/月 + Pro $200/月</td>
+    </tr><tr>
+      <td class="num">57</td>
+      <td><a class="t-name" href="../tools/claude.html">Claude</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月 + Team $25/人/月</td>
+    </tr><tr>
+      <td class="num">58</td>
+      <td><a class="t-name" href="../tools/cursor.html">Cursor</a></td>
+      <td class="t-vendor">Anysphere</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">59</td>
+      <td><a class="t-name" href="../tools/perplexity-ai.html">Perplexity AI</a></td>
+      <td class="t-vendor">Perplexity</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">60</td>
+      <td><a class="t-name" href="../tools/ideogram-3-0.html">Ideogram 3.0</a></td>
+      <td class="t-vendor">Ideogram</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">61</td>
+      <td><a class="t-name" href="../tools/v0-by-vercel.html">v0 by Vercel</a></td>
+      <td class="t-vendor">Vercel</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">62</td>
+      <td><a class="t-name" href="../tools/lovable.html">Lovable</a></td>
+      <td class="t-vendor">Lovable</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">63</td>
+      <td><a class="t-name" href="../tools/meshy-ai.html">Meshy AI</a></td>
+      <td class="t-vendor">Meshy</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">64</td>
+      <td><a class="t-name" href="../tools/julius-ai.html">Julius AI</a></td>
+      <td class="t-vendor">Julius</td>
+      <td class="nowrap"><span class="tag">数据分析与BI</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">65</td>
+      <td><a class="t-name" href="../tools/n8n.html">n8n</a></td>
+      <td class="t-vendor">n8n</td>
+      <td class="nowrap"><span class="tag">自动化与无代码</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费开源 + Cloud $20/月</td>
+    </tr><tr>
+      <td class="num">66</td>
+      <td><a class="t-name" href="../tools/claude-4-6.html">Claude 4.6</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">67</td>
+      <td><a class="t-name" href="../tools/bolt-new.html">Bolt.new</a></td>
+      <td class="t-vendor">StackBlitz</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">68</td>
+      <td><a class="t-name" href="../tools/devin-fusion.html">Devin Fusion</a></td>
+      <td class="t-vendor">Cognition</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费起 + Pro $20/月</td>
+    </tr><tr>
+      <td class="num">69</td>
+      <td><a class="t-name" href="../tools/invideo-ai.html">Invideo AI</a></td>
+      <td class="t-vendor">invideo</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费额度 + $20/月起</td>
+    </tr><tr>
+      <td class="num">70</td>
+      <td><a class="t-name" href="../tools/kiro.html">Kiro</a></td>
+      <td class="t-vendor">AWS</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费50积分/月 + Pro $20/用户/月</td>
+    </tr><tr>
+      <td class="num">71</td>
+      <td><a class="t-name" href="../tools/framer-ai.html">Framer AI</a></td>
+      <td class="t-vendor">Framer</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$20</td>
+      <td>免费起 + 付费约$20/月</td>
+    </tr><tr>
+      <td class="num">72</td>
+      <td><a class="t-name" href="../tools/descript.html">Descript</a></td>
+      <td class="t-vendor">Descript</td>
+      <td class="nowrap"><span class="tag">视频编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$24</td>
+      <td>免费 + Pro $24/月</td>
+    </tr><tr>
+      <td class="num">73</td>
+      <td><a class="t-name" href="../tools/wordtune.html">Wordtune</a></td>
+      <td class="t-vendor">AI21 Labs</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$24.99</td>
+      <td>免费 + Pro $24.99/月</td>
+    </tr><tr>
+      <td class="num">74</td>
+      <td><a class="t-name" href="../tools/replit.html">Replit</a></td>
+      <td class="t-vendor">Replit</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$25</td>
+      <td>免费 + Pro $25/月</td>
+    </tr><tr>
+      <td class="num">75</td>
+      <td><a class="t-name" href="../tools/runway-gen-4-5.html">Runway Gen-4.5</a></td>
+      <td class="t-vendor">Runway</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$28</td>
+      <td>免费试用 + Pro约$28/月 + Team套餐</td>
+    </tr><tr>
+      <td class="num">76</td>
+      <td><a class="t-name" href="../tools/murf-ai.html">Murf AI</a></td>
+      <td class="t-vendor">Murf</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$29</td>
+      <td>免费 + Pro $29/月</td>
+    </tr><tr>
+      <td class="num">77</td>
+      <td><a class="t-name" href="../tools/heygen.html">HeyGen</a></td>
+      <td class="t-vendor">HeyGen</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$29</td>
+      <td>免费 + Creator $29/月</td>
+    </tr><tr>
+      <td class="num">78</td>
+      <td><a class="t-name" href="../tools/play-ht.html">Play.ht</a></td>
+      <td class="t-vendor">Play.ht</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$39</td>
+      <td>免费 + Pro $39/月</td>
+    </tr><tr>
+      <td class="num">79</td>
+      <td><a class="t-name" href="../tools/relevance-ai.html">Relevance AI</a></td>
+      <td class="t-vendor">Relevance AI</td>
+      <td class="nowrap"><span class="tag">自动化与无代码</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$39</td>
+      <td>免费 + Pro $39/月</td>
+    </tr><tr>
+      <td class="num">80</td>
+      <td><a class="t-name" href="../tools/copy-ai.html">Copy.ai</a></td>
+      <td class="t-vendor">Copy.ai</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$49</td>
+      <td>免费 + Pro $49/月</td>
+    </tr><tr>
+      <td class="num">81</td>
+      <td><a class="t-name" href="../tools/apollo-io.html">Apollo.io</a></td>
+      <td class="t-vendor">Apollo</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$49</td>
+      <td>免费额度 + 付费约$49/月起</td>
+    </tr><tr>
+      <td class="num">82</td>
+      <td><a class="t-name" href="../tools/clay.html">Clay</a></td>
+      <td class="t-vendor">Clay</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">$149</td>
+      <td>免费 + Pro $149/月</td>
+    </tr><tr>
+      <td class="num">83</td>
+      <td><a class="t-name" href="../tools/alphafold.html">AlphaFold</a></td>
+      <td class="t-vendor">Google DeepMind</td>
+      <td class="nowrap"><span class="tag">医疗健康</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">84</td>
+      <td><a class="t-name" href="../tools/gemini-3-pro.html">Gemini 3 Pro</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Advanced</td>
+    </tr><tr>
+      <td class="num">85</td>
+      <td><a class="t-name" href="../tools/deepseek.html">DeepSeek</a></td>
+      <td class="t-vendor">深度求索</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">86</td>
+      <td><a class="t-name" href="../tools/deepseek-r1.html">DeepSeek-R1</a></td>
+      <td class="t-vendor">深度求索</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + API</td>
+    </tr><tr>
+      <td class="num">87</td>
+      <td><a class="t-name" href="../tools/remove-bg.html">Remove.bg</a></td>
+      <td class="t-vendor">Kaleido</td>
+      <td class="nowrap"><span class="tag">图像编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 按量付费</td>
+    </tr><tr>
+      <td class="num">88</td>
+      <td><a class="t-name" href="../tools/kimi-k3.html">Kimi K3</a></td>
+      <td class="t-vendor">月之暗面</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + API（Bedrock按token计费）</td>
+    </tr><tr>
+      <td class="num">89</td>
+      <td><a class="t-name" href="../tools/gemini-4-live.html">Gemini 4 Live</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>Gemini免费档 + Google AI订阅</td>
+    </tr><tr>
+      <td class="num">90</td>
+      <td><a class="t-name" href="../tools/kimi.html">Kimi</a></td>
+      <td class="t-vendor">月之暗面</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">91</td>
+      <td><a class="t-name" href="../tools/notebooklm.html">NotebookLM</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">92</td>
+      <td><a class="t-name" href="../tools/workbuddy.html">WorkBuddy</a></td>
+      <td class="t-vendor">CodeBuddy</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 企业版</td>
+    </tr><tr>
+      <td class="num">93</td>
+      <td><a class="t-name" href="../tools/nano-banana-pro.html">Nano Banana Pro</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费使用</td>
+    </tr><tr>
+      <td class="num">94</td>
+      <td><a class="t-name" href="../tools/deepseek-v3-2.html">DeepSeek V3.2</a></td>
+      <td class="t-vendor">深度求索</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + API</td>
+    </tr><tr>
+      <td class="num">95</td>
+      <td><a class="t-name" href="../tools/minimax-h3-max.html">MiniMax H3 Max</a></td>
+      <td class="t-vendor">MiniMax</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员 + 开放权重自部署</td>
+    </tr><tr>
+      <td class="num">96</td>
+      <td><a class="t-name" href="../tools/seedream-5-0.html">Seedream 5.0</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费 + 免费额度</td>
+    </tr><tr>
+      <td class="num">97</td>
+      <td><a class="t-name" href="../tools/gemini-4-live-translate.html">Gemini 4 Live Translate</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>谷歌翻译免费 + Meet付费功能</td>
+    </tr><tr>
+      <td class="num">98</td>
+      <td><a class="t-name" href="../tools/ideogram-4-6.html">Ideogram 4.6</a></td>
+      <td class="t-vendor">Ideogram</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费额度 + 订阅制</td>
+    </tr><tr>
+      <td class="num">99</td>
+      <td><a class="t-name" href="../tools/豆包.html">豆包</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">100</td>
+      <td><a class="t-name" href="../tools/llama-3.html">Llama 3</a></td>
+      <td class="t-vendor">Meta</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">101</td>
+      <td><a class="t-name" href="../tools/stable-diffusion.html">Stable Diffusion</a></td>
+      <td class="t-vendor">Stability AI</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + 云端API</td>
+    </tr><tr>
+      <td class="num">102</td>
+      <td><a class="t-name" href="../tools/capcut-剪映.html">CapCut(剪映)</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">视频编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">103</td>
+      <td><a class="t-name" href="../tools/qwen3.html">Qwen3</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + API</td>
+    </tr><tr>
+      <td class="num">104</td>
+      <td><a class="t-name" href="../tools/hailuo-ai.html">Hailuo AI</a></td>
+      <td class="t-vendor">MiniMax</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">105</td>
+      <td><a class="t-name" href="../tools/deepl-write.html">DeepL Write</a></td>
+      <td class="t-vendor">DeepL</td>
+      <td class="nowrap"><span class="tag">翻译与本地化</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">106</td>
+      <td><a class="t-name" href="../tools/perplexity-comet.html">Perplexity Comet</a></td>
+      <td class="t-vendor">Perplexity</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">107</td>
+      <td><a class="t-name" href="../tools/hermes-agent.html">hermes-agent</a></td>
+      <td class="t-vendor">NousResearch</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">108</td>
+      <td><a class="t-name" href="../tools/magi-2-旗舰版.html">MAGI-2 旗舰版</a></td>
+      <td class="t-vendor">Sand.ai</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">109</td>
+      <td><a class="t-name" href="../tools/minimax-m4.html">MiniMax M4</a></td>
+      <td class="t-vendor">MiniMax</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + API</td>
+    </tr><tr>
+      <td class="num">110</td>
+      <td><a class="t-name" href="../tools/gemma-4.html">Gemma 4</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">111</td>
+      <td><a class="t-name" href="../tools/通义千问.html">通义千问</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 企业版</td>
+    </tr><tr>
+      <td class="num">112</td>
+      <td><a class="t-name" href="../tools/qwen2-5.html">Qwen2.5</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + API</td>
+    </tr><tr>
+      <td class="num">113</td>
+      <td><a class="t-name" href="../tools/秘塔ai搜索.html">秘塔AI搜索</a></td>
+      <td class="t-vendor">秘塔科技</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">114</td>
+      <td><a class="t-name" href="../tools/glm-4.html">GLM-4</a></td>
+      <td class="t-vendor">智谱AI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + API</td>
+    </tr><tr>
+      <td class="num">115</td>
+      <td><a class="t-name" href="../tools/clipdrop.html">Clipdrop</a></td>
+      <td class="t-vendor">Jasper/Stability AI</td>
+      <td class="nowrap"><span class="tag">图像编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">116</td>
+      <td><a class="t-name" href="../tools/vidu.html">Vidu</a></td>
+      <td class="t-vendor">生数科技</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">117</td>
+      <td><a class="t-name" href="../tools/luma-ray2.html">Luma Ray2</a></td>
+      <td class="t-vendor">Luma AI</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">118</td>
+      <td><a class="t-name" href="../tools/trae-ai-ide.html">Trae AI IDE</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">119</td>
+      <td><a class="t-name" href="../tools/mistral-vibe.html">Mistral Vibe</a></td>
+      <td class="t-vendor">Mistral AI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 企业版</td>
+    </tr><tr>
+      <td class="num">120</td>
+      <td><a class="t-name" href="../tools/crewai.html">CrewAI</a></td>
+      <td class="t-vendor">CrewAI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + 企业版</td>
+    </tr><tr>
+      <td class="num">121</td>
+      <td><a class="t-name" href="../tools/udio.html">Udio</a></td>
+      <td class="t-vendor">Udio</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">122</td>
+      <td><a class="t-name" href="../tools/trae.html">Trae</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">123</td>
+      <td><a class="t-name" href="../tools/grok-imagine-210.html">Grok Imagine</a></td>
+      <td class="t-vendor">xAI</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费（X平台内）+ X Premium</td>
+    </tr><tr>
+      <td class="num">124</td>
+      <td><a class="t-name" href="../tools/hi3d-agent.html">Hi3D Agent</a></td>
+      <td class="t-vendor">数美万物(Math Magic)</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">125</td>
+      <td><a class="t-name" href="../tools/comfy-agent.html">Comfy Agent</a></td>
+      <td class="t-vendor">ComfyUI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Cloud按量</td>
+    </tr><tr>
+      <td class="num">126</td>
+      <td><a class="t-name" href="../tools/mai-image-2-6.html">MAI-Image-2.6</a></td>
+      <td class="t-vendor">Microsoft</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>Bing免费额度 + API</td>
+    </tr><tr>
+      <td class="num">127</td>
+      <td><a class="t-name" href="../tools/nemotron-4.html">Nemotron 4</a></td>
+      <td class="t-vendor">NVIDIA</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">128</td>
+      <td><a class="t-name" href="../tools/mistral-le-chat.html">Mistral Le Chat</a></td>
+      <td class="t-vendor">Mistral AI</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro订阅</td>
+    </tr><tr>
+      <td class="num">129</td>
+      <td><a class="t-name" href="../tools/qwen4-35b-a3b.html">Qwen4-35B-A3B</a></td>
+      <td class="t-vendor">阿里</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">130</td>
+      <td><a class="t-name" href="../tools/adobe-podcast.html">Adobe Podcast</a></td>
+      <td class="t-vendor">Adobe</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 高级功能订阅</td>
+    </tr><tr>
+      <td class="num">131</td>
+      <td><a class="t-name" href="../tools/jetbrains-ai.html">JetBrains AI</a></td>
+      <td class="t-vendor">JetBrains</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>AI Free每月3积分 + AI Pro订阅</td>
+    </tr><tr>
+      <td class="num">132</td>
+      <td><a class="t-name" href="../tools/magicschool-ai.html">MagicSchool AI</a></td>
+      <td class="t-vendor">MagicSchool</td>
+      <td class="nowrap"><span class="tag">教育学习</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费版 + Pro订阅</td>
+    </tr><tr>
+      <td class="num">133</td>
+      <td><a class="t-name" href="../tools/langchain.html">LangChain</a></td>
+      <td class="t-vendor">LangChain</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>开源免费 + 企业平台订阅</td>
+    </tr><tr>
+      <td class="num">134</td>
+      <td><a class="t-name" href="../tools/spline.html">Spline</a></td>
+      <td class="t-vendor">Spline</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费编辑器 + Pro订阅（含AI积分）</td>
+    </tr><tr>
+      <td class="num">135</td>
+      <td><a class="t-name" href="../tools/文心一言.html">文心一言</a></td>
+      <td class="t-vendor">百度</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 专业版</td>
+    </tr><tr>
+      <td class="num">136</td>
+      <td><a class="t-name" href="../tools/adobe-firefly.html">Adobe Firefly</a></td>
+      <td class="t-vendor">Adobe</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费基础 + Creative Cloud</td>
+    </tr><tr>
+      <td class="num">137</td>
+      <td><a class="t-name" href="../tools/pika.html">Pika</a></td>
+      <td class="t-vendor">Pika Labs</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">138</td>
+      <td><a class="t-name" href="../tools/shopify-magic.html">Shopify Magic</a></td>
+      <td class="t-vendor">Shopify</td>
+      <td class="nowrap"><span class="tag">电商与商业</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>Shopify套餐包含</td>
+    </tr><tr>
+      <td class="num">139</td>
+      <td><a class="t-name" href="../tools/讯飞星火.html">讯飞星火</a></td>
+      <td class="t-vendor">科大讯飞</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 企业版</td>
+    </tr><tr>
+      <td class="num">140</td>
+      <td><a class="t-name" href="../tools/智谱清言.html">智谱清言</a></td>
+      <td class="t-vendor">智谱AI</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">141</td>
+      <td><a class="t-name" href="../tools/grok.html">Grok</a></td>
+      <td class="t-vendor">xAI</td>
+      <td class="nowrap"><span class="tag">AI对话助手</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Premium</td>
+    </tr><tr>
+      <td class="num">142</td>
+      <td><a class="t-name" href="../tools/即梦ai.html">即梦AI</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">143</td>
+      <td><a class="t-name" href="../tools/pixverse.html">Pixverse</a></td>
+      <td class="t-vendor">Pixverse</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">144</td>
+      <td><a class="t-name" href="../tools/riffusion.html">Riffusion</a></td>
+      <td class="t-vendor">Riffusion</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">145</td>
+      <td><a class="t-name" href="../tools/讯飞智作.html">讯飞智作</a></td>
+      <td class="t-vendor">科大讯飞</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 企业版</td>
+    </tr><tr>
+      <td class="num">146</td>
+      <td><a class="t-name" href="../tools/秘塔写作猫.html">秘塔写作猫</a></td>
+      <td class="t-vendor">秘塔科技</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">147</td>
+      <td><a class="t-name" href="../tools/通义灵码.html">通义灵码</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">148</td>
+      <td><a class="t-name" href="../tools/codebuddy.html">CodeBuddy</a></td>
+      <td class="t-vendor">腾讯云</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">149</td>
+      <td><a class="t-name" href="../tools/copy-ai-gtm.html">Copy.ai GTM</a></td>
+      <td class="t-vendor">Copy.ai</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">150</td>
+      <td><a class="t-name" href="../tools/character-ai教育.html">Character.AI教育</a></td>
+      <td class="t-vendor">Character Technologies</td>
+      <td class="nowrap"><span class="tag">教育学习</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">151</td>
+      <td><a class="t-name" href="../tools/socratic.html">Socratic</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">教育学习</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">152</td>
+      <td><a class="t-name" href="../tools/rodin.html">Rodin</a></td>
+      <td class="t-vendor">Hyper3D</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">153</td>
+      <td><a class="t-name" href="../tools/luma-genie.html">Luma Genie</a></td>
+      <td class="t-vendor">Luma AI</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">154</td>
+      <td><a class="t-name" href="../tools/hedra.html">Hedra</a></td>
+      <td class="t-vendor">Hedra</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">155</td>
+      <td><a class="t-name" href="../tools/browser-use.html">Browser Use</a></td>
+      <td class="t-vendor">Browser Use</td>
+      <td class="nowrap"><span class="tag">浏览器智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + 云服务</td>
+    </tr><tr>
+      <td class="num">156</td>
+      <td><a class="t-name" href="../tools/ada-health.html">Ada Health</a></td>
+      <td class="t-vendor">Ada Health</td>
+      <td class="nowrap"><span class="tag">医疗健康</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">157</td>
+      <td><a class="t-name" href="../tools/sharly-ai.html">Sharly AI</a></td>
+      <td class="t-vendor">Sharly</td>
+      <td class="nowrap"><span class="tag">PDF与文档处理</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">158</td>
+      <td><a class="t-name" href="../tools/updf.html">UPDF</a></td>
+      <td class="t-vendor">Superace</td>
+      <td class="nowrap"><span class="tag">PDF与文档处理</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro $29.99/年</td>
+    </tr><tr>
+      <td class="num">159</td>
+      <td><a class="t-name" href="../tools/autogpt.html">AutoGPT</a></td>
+      <td class="t-vendor">AutoGPT</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">160</td>
+      <td><a class="t-name" href="../tools/langgraph.html">LangGraph</a></td>
+      <td class="t-vendor">LangChain</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + 云服务</td>
+    </tr><tr>
+      <td class="num">161</td>
+      <td><a class="t-name" href="../tools/grok-imagine.html">Grok Imagine</a></td>
+      <td class="t-vendor">xAI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费试用 + 付费</td>
+    </tr><tr>
+      <td class="num">162</td>
+      <td><a class="t-name" href="../tools/mureka-v7-5.html">Mureka V7.5</a></td>
+      <td class="t-vendor">Mureka</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">163</td>
+      <td><a class="t-name" href="../tools/lovart.html">Lovart</a></td>
+      <td class="t-vendor">Lovart</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">164</td>
+      <td><a class="t-name" href="../tools/夸克ai超级框.html">夸克AI超级框</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">165</td>
+      <td><a class="t-name" href="../tools/mixtranslate.html">MixTranslate</a></td>
+      <td class="t-vendor">MixTranslate</td>
+      <td class="nowrap"><span class="tag">翻译与本地化</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">166</td>
+      <td><a class="t-name" href="../tools/ml-intern.html">ML Intern</a></td>
+      <td class="t-vendor">Hugging Face</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">167</td>
+      <td><a class="t-name" href="../tools/pillowfort.html">Pillowfort</a></td>
+      <td class="t-vendor">Google Labs</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费（限18岁+地区）</td>
+    </tr><tr>
+      <td class="num">168</td>
+      <td><a class="t-name" href="../tools/chatterfly.html">Chatterfly</a></td>
+      <td class="t-vendor">腾讯</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">169</td>
+      <td><a class="t-name" href="../tools/ltx-2-5.html">LTX-2.5</a></td>
+      <td class="t-vendor">Lightricks</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">170</td>
+      <td><a class="t-name" href="../tools/fish-audio.html">Fish Audio</a></td>
+      <td class="t-vendor">Fish Audio</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费额度 + API按量计费</td>
+    </tr><tr>
+      <td class="num">171</td>
+      <td><a class="t-name" href="../tools/amazon-rufus.html">Amazon Rufus</a></td>
+      <td class="t-vendor">Amazon</td>
+      <td class="nowrap"><span class="tag">电商与商业</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费（亚马逊用户）</td>
+    </tr><tr>
+      <td class="num">172</td>
+      <td><a class="t-name" href="../tools/alibaba-accio.html">Alibaba Accio</a></td>
+      <td class="t-vendor">阿里国际</td>
+      <td class="nowrap"><span class="tag">电商与商业</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">173</td>
+      <td><a class="t-name" href="../tools/colossyan.html">Colossyan</a></td>
+      <td class="t-vendor">Colossyan</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费试用 + 订阅制</td>
+    </tr><tr>
+      <td class="num">174</td>
+      <td><a class="t-name" href="../tools/lindy.html">Lindy</a></td>
+      <td class="t-vendor">Lindy</td>
+      <td class="nowrap"><span class="tag">自动化与无代码</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费额度 + 订阅制</td>
+    </tr><tr>
+      <td class="num">175</td>
+      <td><a class="t-name" href="../tools/medgemma-2.html">MedGemma 2</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">医疗健康</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">176</td>
+      <td><a class="t-name" href="../tools/可灵-kling.html">可灵(Kling)</a></td>
+      <td class="t-vendor">快手</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">177</td>
+      <td><a class="t-name" href="../tools/天工ai.html">天工AI</a></td>
+      <td class="t-vendor">昆仑万维</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">178</td>
+      <td><a class="t-name" href="../tools/seaart.html">SeaArt</a></td>
+      <td class="t-vendor">SeaArt</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">179</td>
+      <td><a class="t-name" href="../tools/腾讯混元视频.html">腾讯混元视频</a></td>
+      <td class="t-vendor">腾讯</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">180</td>
+      <td><a class="t-name" href="../tools/稿定ai.html">稿定AI</a></td>
+      <td class="t-vendor">稿定设计</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">181</td>
+      <td><a class="t-name" href="../tools/3d-ai-studio.html">3D AI Studio</a></td>
+      <td class="t-vendor">3D AI Studio</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">182</td>
+      <td><a class="t-name" href="../tools/genspark-super-agent.html">Genspark Super Agent</a></td>
+      <td class="t-vendor">Genspark</td>
+      <td class="nowrap"><span class="tag">浏览器智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">183</td>
+      <td><a class="t-name" href="../tools/zapier-agents.html">Zapier Agents</a></td>
+      <td class="t-vendor">Zapier</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费试用 + 付费</td>
+    </tr><tr>
+      <td class="num">184</td>
+      <td><a class="t-name" href="../tools/june.html">June</a></td>
+      <td class="t-vendor">June AI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">185</td>
+      <td><a class="t-name" href="../tools/海绵音乐.html">海绵音乐</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">186</td>
+      <td><a class="t-name" href="../tools/微信ai搜索.html">微信AI搜索</a></td>
+      <td class="t-vendor">腾讯</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">187</td>
+      <td><a class="t-name" href="../tools/小云雀.html">小云雀</a></td>
+      <td class="t-vendor">小云雀</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">188</td>
+      <td><a class="t-name" href="../tools/photogenerator-ai.html">PhotoGenerator AI</a></td>
+      <td class="t-vendor">PhotoGenerator</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">189</td>
+      <td><a class="t-name" href="../tools/archon.html">Archon</a></td>
+      <td class="t-vendor">Archon</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">190</td>
+      <td><a class="t-name" href="../tools/iris-3b.html">Iris-3B</a></td>
+      <td class="t-vendor">Speridlabs</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">191</td>
+      <td><a class="t-name" href="../tools/pact-protocol.html">PACT Protocol</a></td>
+      <td class="t-vendor">Decagon</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">192</td>
+      <td><a class="t-name" href="../tools/vibe-motion.html">Vibe Motion</a></td>
+      <td class="t-vendor">纳米大片</td>
+      <td class="nowrap"><span class="tag">视频编辑</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费试用 + 付费套餐</td>
+    </tr><tr>
+      <td class="num">193</td>
+      <td><a class="t-name" href="../tools/relume.html">Relume</a></td>
+      <td class="t-vendor">Relume</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费额度 + 订阅制</td>
+    </tr><tr>
+      <td class="num">194</td>
+      <td><a class="t-name" href="../tools/autogen.html">AutoGen</a></td>
+      <td class="t-vendor">微软</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源</td>
+    </tr><tr>
+      <td class="num">195</td>
+      <td><a class="t-name" href="../tools/kaedim.html">Kaedim</a></td>
+      <td class="t-vendor">Kaedim</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>限量试用 + 项目制付费</td>
+    </tr><tr>
+      <td class="num">196</td>
+      <td><a class="t-name" href="../tools/sloyd.html">Sloyd</a></td>
+      <td class="t-vendor">Sloyd</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费预览额度 + 订阅制</td>
+    </tr><tr>
+      <td class="num">197</td>
+      <td><a class="t-name" href="../tools/elai-io.html">Elai.io</a></td>
+      <td class="t-vendor">Elai</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费额度 + 订阅制</td>
+    </tr><tr>
+      <td class="num">198</td>
+      <td><a class="t-name" href="../tools/creatify.html">Creatify</a></td>
+      <td class="t-vendor">Creatify</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费额度 + 订阅制</td>
+    </tr><tr>
+      <td class="num">199</td>
+      <td><a class="t-name" href="../tools/rows-ai.html">Rows AI</a></td>
+      <td class="t-vendor">Rows</td>
+      <td class="nowrap"><span class="tag">数据分析与BI</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费版 + Pro订阅</td>
+    </tr><tr>
+      <td class="num">200</td>
+      <td><a class="t-name" href="../tools/pipedream.html">Pipedream</a></td>
+      <td class="t-vendor">Pipedream</td>
+      <td class="nowrap"><span class="tag">自动化与无代码</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费额度 + 按用量计费</td>
+    </tr><tr>
+      <td class="num">201</td>
+      <td><a class="t-name" href="../tools/activepieces.html">Activepieces</a></td>
+      <td class="t-vendor">Activepieces</td>
+      <td class="nowrap"><span class="tag">自动化与无代码</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费开源 + 云端订阅</td>
+    </tr><tr>
+      <td class="num">202</td>
+      <td><a class="t-name" href="../tools/fellou.html">Fellou</a></td>
+      <td class="t-vendor">Fellou</td>
+      <td class="nowrap"><span class="tag">浏览器智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费试用 + 订阅制</td>
+    </tr><tr>
+      <td class="num">203</td>
+      <td><a class="t-name" href="../tools/khroma.html">Khroma</a></td>
+      <td class="t-vendor">Khroma</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费</td>
+    </tr><tr>
+      <td class="num">204</td>
+      <td><a class="t-name" href="../tools/tripo-ai.html">Tripo AI</a></td>
+      <td class="t-vendor">Tripo</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + Pro</td>
+    </tr><tr>
+      <td class="num">205</td>
+      <td><a class="t-name" href="../tools/必火ai数字人.html">必火AI数字人</a></td>
+      <td class="t-vendor">必火AI</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 会员</td>
+    </tr><tr>
+      <td class="num">206</td>
+      <td><a class="t-name" href="../tools/woebot.html">Woebot</a></td>
+      <td class="t-vendor">Woebot Health</td>
+      <td class="nowrap"><span class="tag">医疗健康</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 企业版</td>
+    </tr><tr>
+      <td class="num">207</td>
+      <td><a class="t-name" href="../tools/base44-superagents.html">Base44 Superagents</a></td>
+      <td class="t-vendor">Base44</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">208</td>
+      <td><a class="t-name" href="../tools/nemovideo.html">NemoVideo</a></td>
+      <td class="t-vendor">NemoVideo</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">209</td>
+      <td><a class="t-name" href="../tools/csm-ai.html">CSM AI</a></td>
+      <td class="t-vendor">CSM</td>
+      <td class="nowrap"><span class="tag">3D与虚拟制作</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费试用 + 付费</td>
+    </tr><tr>
+      <td class="num">210</td>
+      <td><a class="t-name" href="../tools/arahi-agent-builder.html">Arahi Agent Builder</a></td>
+      <td class="t-vendor">Arahi</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费 + 付费</td>
+    </tr><tr>
+      <td class="num">211</td>
+      <td><a class="t-name" href="../tools/veo-3-1.html">Veo 3.1</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>API约$0.05–0.40/秒 + Flow免费额度</td>
+    </tr><tr>
+      <td class="num">212</td>
+      <td><a class="t-name" href="../tools/veo-3-1-pro.html">Veo 3.1 Pro</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>API约$0.05–0.40/秒 + Flow免费额度</td>
+    </tr><tr>
+      <td class="num">213</td>
+      <td><a class="t-name" href="../tools/gemini-3-8-flash.html">Gemini 3.8 Flash</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>限时$0.75/$3.75 每百万tokens（2027年起$1.50/$7.50）</td>
+    </tr><tr>
+      <td class="num">214</td>
+      <td><a class="t-name" href="../tools/deepseek-v4-1-flash.html">DeepSeek V4.1-Flash</a></td>
+      <td class="t-vendor">深度求索</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>API $0.30/$1.20 每百万tokens + 开源</td>
+    </tr><tr>
+      <td class="num">215</td>
+      <td><a class="t-name" href="../tools/gemini-4-argon.html">Gemini 4 Argon</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>限时$2/$10 每百万tokens</td>
+    </tr><tr>
+      <td class="num">216</td>
+      <td><a class="t-name" href="../tools/amazon-ergo.html">Amazon Ergo</a></td>
+      <td class="t-vendor">AWS</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>$1/百万输入 + $3/百万输出</td>
+    </tr><tr>
+      <td class="num">217</td>
+      <td><a class="t-name" href="../tools/mistral-large-4.html">Mistral Large 4</a></td>
+      <td class="t-vendor">Mistral AI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>API $1.36/$4.18 每百万tokens</td>
+    </tr><tr>
+      <td class="num">218</td>
+      <td><a class="t-name" href="../tools/seedance-2-5-flash.html">Seedance 2.5 Flash</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>约0.99元/秒（720P）</td>
+    </tr><tr>
+      <td class="num">219</td>
+      <td><a class="t-name" href="../tools/grok-imagine-video-1-5-lite.html">Grok Imagine Video 1.5 Lite</a></td>
+      <td class="t-vendor">xAI</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>$0.02–$0.14/秒</td>
+    </tr><tr>
+      <td class="num">220</td>
+      <td><a class="t-name" href="../tools/exa.html">Exa</a></td>
+      <td class="t-vendor">Exa</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">🆓</td>
+      <td class="num nowrap">—</td>
+      <td>免费1000次/月起 + API按量</td>
+    </tr><tr>
+      <td class="num">221</td>
+      <td><a class="t-name" href="../tools/khanmigo.html">Khanmigo</a></td>
+      <td class="t-vendor">Khan Academy</td>
+      <td class="nowrap"><span class="tag">教育学习</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$4</td>
+      <td>$4/月</td>
+    </tr><tr>
+      <td class="num">222</td>
+      <td><a class="t-name" href="../tools/kagi.html">Kagi</a></td>
+      <td class="t-vendor">Kagi</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$5</td>
+      <td>$5/月（300次搜索）起</td>
+    </tr><tr>
+      <td class="num">223</td>
+      <td><a class="t-name" href="../tools/midjourney.html">Midjourney</a></td>
+      <td class="t-vendor">Midjourney Inc.</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$10</td>
+      <td>Basic $10/月 + Standard $30/月</td>
+    </tr><tr>
+      <td class="num">224</td>
+      <td><a class="t-name" href="../tools/github-copilot.html">GitHub Copilot</a></td>
+      <td class="t-vendor">GitHub/Microsoft</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$10</td>
+      <td>Individual $10/月 + Business $19/月</td>
+    </tr><tr>
+      <td class="num">225</td>
+      <td><a class="t-name" href="../tools/notion-ai.html">Notion AI</a></td>
+      <td class="t-vendor">Notion</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$10</td>
+      <td>$10/月（AI附加）</td>
+    </tr><tr>
+      <td class="num">226</td>
+      <td><a class="t-name" href="../tools/niji-v8.html">Niji V8</a></td>
+      <td class="t-vendor">Midjourney</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$10</td>
+      <td>Midjourney订阅制（$10/月起）</td>
+    </tr><tr>
+      <td class="num">227</td>
+      <td><a class="t-name" href="../tools/beautiful-ai.html">Beautiful.ai</a></td>
+      <td class="t-vendor">Beautiful.ai</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$12</td>
+      <td>Pro $12/月</td>
+    </tr><tr>
+      <td class="num">228</td>
+      <td><a class="t-name" href="../tools/openart.html">OpenArt</a></td>
+      <td class="t-vendor">OpenArt</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$14</td>
+      <td>$14/月起（Starter 4000积分）</td>
+    </tr><tr>
+      <td class="num">229</td>
+      <td><a class="t-name" href="../tools/zoom-ai.html">Zoom AI</a></td>
+      <td class="t-vendor">Zoom</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$14.16</td>
+      <td>含于Zoom付费计划（Pro约$14.16/用户/月年付）</td>
+    </tr><tr>
+      <td class="num">230</td>
+      <td><a class="t-name" href="../tools/higgsfield.html">Higgsfield</a></td>
+      <td class="t-vendor">Higgsfield</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$15</td>
+      <td>按年付费约$15/月起（Starter 200积分）</td>
+    </tr><tr>
+      <td class="num">231</td>
+      <td><a class="t-name" href="../tools/zemith.html">Zemith</a></td>
+      <td class="t-vendor">Zemith</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$15.99</td>
+      <td>$15.99/月（Plus 150万积分）</td>
+    </tr><tr>
+      <td class="num">232</td>
+      <td><a class="t-name" href="../tools/galileo-ai.html">Galileo AI</a></td>
+      <td class="t-vendor">Galileo AI</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$16</td>
+      <td>Pro $16/月</td>
+    </tr><tr>
+      <td class="num">233</td>
+      <td><a class="t-name" href="../tools/sudowrite.html">Sudowrite</a></td>
+      <td class="t-vendor">Sudowrite</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$19</td>
+      <td>$19/月起</td>
+    </tr><tr>
+      <td class="num">234</td>
+      <td><a class="t-name" href="../tools/seedance-2-5.html">Seedance 2.5</a></td>
+      <td class="t-vendor">字节跳动</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$20</td>
+      <td>API约$0.06/秒 + 套餐约$20/月起</td>
+    </tr><tr>
+      <td class="num">235</td>
+      <td><a class="t-name" href="../tools/cursor-1-6.html">Cursor 1.6</a></td>
+      <td class="t-vendor">Cursor</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$20</td>
+      <td>$20/月 + 企业版</td>
+    </tr><tr>
+      <td class="num">236</td>
+      <td><a class="t-name" href="../tools/microsoft-365-copilot.html">Microsoft 365 Copilot</a></td>
+      <td class="t-vendor">微软</td>
+      <td class="nowrap"><span class="tag">办公效率</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$21</td>
+      <td>约$21/用户/月（Copilot Business）</td>
+    </tr><tr>
+      <td class="num">237</td>
+      <td><a class="t-name" href="../tools/synthesia.html">Synthesia</a></td>
+      <td class="t-vendor">Synthesia</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$22</td>
+      <td>Starter $22/月</td>
+    </tr><tr>
+      <td class="num">238</td>
+      <td><a class="t-name" href="../tools/adcreative-ai.html">AdCreative.ai</a></td>
+      <td class="t-vendor">AdCreative</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$29</td>
+      <td>Starter $29/月</td>
+    </tr><tr>
+      <td class="num">239</td>
+      <td><a class="t-name" href="../tools/jasper-ai.html">Jasper.ai</a></td>
+      <td class="t-vendor">Jasper</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$49</td>
+      <td>Creator $49/月 + Pro $69/月</td>
+    </tr><tr>
+      <td class="num">240</td>
+      <td><a class="t-name" href="../tools/akkio.html">Akkio</a></td>
+      <td class="t-vendor">Akkio</td>
+      <td class="nowrap"><span class="tag">数据分析与BI</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$49</td>
+      <td>Starter $49/月</td>
+    </tr><tr>
+      <td class="num">241</td>
+      <td><a class="t-name" href="../tools/tableau.html">Tableau</a></td>
+      <td class="t-vendor">Salesforce</td>
+      <td class="nowrap"><span class="tag">数据分析与BI</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$75</td>
+      <td>Creator $75/人/月</td>
+    </tr><tr>
+      <td class="num">242</td>
+      <td><a class="t-name" href="../tools/hootsuite.html">Hootsuite</a></td>
+      <td class="t-vendor">Hootsuite</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$99</td>
+      <td>Professional $99/月</td>
+    </tr><tr>
+      <td class="num">243</td>
+      <td><a class="t-name" href="../tools/trade-ideas.html">Trade Ideas</a></td>
+      <td class="t-vendor">Trade Ideas</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$118</td>
+      <td>Standard $118/月</td>
+    </tr><tr>
+      <td class="num">244</td>
+      <td><a class="t-name" href="../tools/lokalise-ai.html">Lokalise AI</a></td>
+      <td class="t-vendor">Lokalise</td>
+      <td class="nowrap"><span class="tag">翻译与本地化</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$120</td>
+      <td>Start $120/月</td>
+    </tr><tr>
+      <td class="num">245</td>
+      <td><a class="t-name" href="../tools/semrush.html">Semrush</a></td>
+      <td class="t-vendor">Semrush</td>
+      <td class="nowrap"><span class="tag">电商与商业</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$129.95</td>
+      <td>Pro $129.95/月</td>
+    </tr><tr>
+      <td class="num">246</td>
+      <td><a class="t-name" href="../tools/ecomtent.html">Ecomtent</a></td>
+      <td class="t-vendor">Ecomtent</td>
+      <td class="nowrap"><span class="tag">营销与销售</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">$599</td>
+      <td>$599/月起（Seller/Vendor 25 SKU）</td>
+    </tr><tr>
+      <td class="num">247</td>
+      <td><a class="t-name" href="../tools/gpt-4o.html">GPT-4o</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">248</td>
+      <td><a class="t-name" href="../tools/claude-3-5-sonnet.html">Claude 3.5 Sonnet</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">249</td>
+      <td><a class="t-name" href="../tools/gemini-2-5-pro.html">Gemini 2.5 Pro</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">250</td>
+      <td><a class="t-name" href="../tools/flux-3-image.html">FLUX 3 Image</a></td>
+      <td class="t-vendor">Black Forest Labs</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>$0.041–$0.607/张</td>
+    </tr><tr>
+      <td class="num">251</td>
+      <td><a class="t-name" href="../tools/sora.html">Sora</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>已停止服务</td>
+    </tr><tr>
+      <td class="num">252</td>
+      <td><a class="t-name" href="../tools/manus.html">Manus</a></td>
+      <td class="t-vendor">Manus</td>
+      <td class="nowrap"><span class="tag">浏览器智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>邀请制 + 付费</td>
+    </tr><tr>
+      <td class="num">253</td>
+      <td><a class="t-name" href="../tools/manus-156.html">Manus</a></td>
+      <td class="t-vendor">Manus</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>邀请制 + 付费</td>
+    </tr><tr>
+      <td class="num">254</td>
+      <td><a class="t-name" href="../tools/sora-2.html">Sora 2</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>ChatGPT Pro包含</td>
+    </tr><tr>
+      <td class="num">255</td>
+      <td><a class="t-name" href="../tools/gpt-5-3-codex.html">GPT-5.3 Codex</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">256</td>
+      <td><a class="t-name" href="../tools/ideogram-4-5.html">Ideogram 4.5</a></td>
+      <td class="t-vendor">Ideogram</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>$0.008–$0.22/张</td>
+    </tr><tr>
+      <td class="num">257</td>
+      <td><a class="t-name" href="../tools/grok-build.html">Grok Build</a></td>
+      <td class="t-vendor">xAI</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>桌面订阅制（并入X订阅体系）</td>
+    </tr><tr>
+      <td class="num">258</td>
+      <td><a class="t-name" href="../tools/dall-e-3.html">DALL·E 3</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>ChatGPT Plus包含 + API</td>
+    </tr><tr>
+      <td class="num">259</td>
+      <td><a class="t-name" href="../tools/claude-code.html">Claude Code</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">260</td>
+      <td><a class="t-name" href="../tools/harvey-ai.html">Harvey AI</a></td>
+      <td class="t-vendor">Harvey</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">261</td>
+      <td><a class="t-name" href="../tools/claude-cowork.html">Claude Cowork</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Claude Pro包含</td>
+    </tr><tr>
+      <td class="num">262</td>
+      <td><a class="t-name" href="../tools/veo-3.html">Veo 3</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Google AI Ultra</td>
+    </tr><tr>
+      <td class="num">263</td>
+      <td><a class="t-name" href="../tools/grok-4-7.html">Grok 4.7</a></td>
+      <td class="t-vendor">xAI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>X Premium包含 + API按量计费</td>
+    </tr><tr>
+      <td class="num">264</td>
+      <td><a class="t-name" href="../tools/gpt-image-2-5.html">GPT Image 2.5</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费 + ChatGPT包含</td>
+    </tr><tr>
+      <td class="num">265</td>
+      <td><a class="t-name" href="../tools/openai-agents-api.html">OpenAI Agents API</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>无附加费（按token与工具用量计费）</td>
+    </tr><tr>
+      <td class="num">266</td>
+      <td><a class="t-name" href="../tools/dots.html">Dots</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>ChatGPT Pro包含</td>
+    </tr><tr>
+      <td class="num">267</td>
+      <td><a class="t-name" href="../tools/gpt-6-2-cyber.html">GPT-6.2 Cyber</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费（审核制）</td>
+    </tr><tr>
+      <td class="num">268</td>
+      <td><a class="t-name" href="../tools/topaz-photo-ai.html">Topaz Photo AI</a></td>
+      <td class="t-vendor">Topaz Labs</td>
+      <td class="nowrap"><span class="tag">图像编辑</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>$199 一次性购买</td>
+    </tr><tr>
+      <td class="num">269</td>
+      <td><a class="t-name" href="../tools/mistral-large.html">Mistral Large</a></td>
+      <td class="t-vendor">Mistral AI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">270</td>
+      <td><a class="t-name" href="../tools/operator.html">Operator</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">浏览器智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>ChatGPT Pro包含</td>
+    </tr><tr>
+      <td class="num">271</td>
+      <td><a class="t-name" href="../tools/alphasense.html">AlphaSense</a></td>
+      <td class="t-vendor">AlphaSense</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">272</td>
+      <td><a class="t-name" href="../tools/chatgpt-work.html">ChatGPT Work</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>ChatGPT订阅包含</td>
+    </tr><tr>
+      <td class="num">273</td>
+      <td><a class="t-name" href="../tools/gemini-spark.html">Gemini Spark</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Google AI Ultra订阅</td>
+    </tr><tr>
+      <td class="num">274</td>
+      <td><a class="t-name" href="../tools/mistral-medium-3.html">Mistral Medium 3</a></td>
+      <td class="t-vendor">Mistral AI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">275</td>
+      <td><a class="t-name" href="../tools/gpt-live-1.html">GPT-Live-1</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">276</td>
+      <td><a class="t-name" href="../tools/magnific-one.html">Magnific One</a></td>
+      <td class="t-vendor">Magnific</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>订阅制</td>
+    </tr><tr>
+      <td class="num">277</td>
+      <td><a class="t-name" href="../tools/nano-banana-2-1.html">Nano Banana 2.1</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">图像生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">278</td>
+      <td><a class="t-name" href="../tools/claude-motion.html">Claude Motion</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Claude Pro包含</td>
+    </tr><tr>
+      <td class="num">279</td>
+      <td><a class="t-name" href="../tools/tavus-griffin.html">Tavus Griffin</a></td>
+      <td class="t-vendor">Tavus</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">280</td>
+      <td><a class="t-name" href="../tools/gemini-omni-1-2-flash.html">Gemini Omni 1.2 Flash</a></td>
+      <td class="t-vendor">Google</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">281</td>
+      <td><a class="t-name" href="../tools/claude-ship.html">Claude Ship</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Anthropic API按量计费</td>
+    </tr><tr>
+      <td class="num">282</td>
+      <td><a class="t-name" href="../tools/glm-5-4.html">GLM-5.4</a></td>
+      <td class="t-vendor">智谱(Z.ai)</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">283</td>
+      <td><a class="t-name" href="../tools/salesforce-einstein.html">Salesforce Einstein</a></td>
+      <td class="t-vendor">Salesforce</td>
+      <td class="nowrap"><span class="tag">电商与商业</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Salesforce附加功能</td>
+    </tr><tr>
+      <td class="num">284</td>
+      <td><a class="t-name" href="../tools/casetext.html">Casetext</a></td>
+      <td class="t-vendor">Casetext</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">285</td>
+      <td><a class="t-name" href="../tools/aidoc.html">Aidoc</a></td>
+      <td class="t-vendor">Aidoc</td>
+      <td class="nowrap"><span class="tag">医疗健康</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">286</td>
+      <td><a class="t-name" href="../tools/dia-browser.html">Dia Browser</a></td>
+      <td class="t-vendor">The Browser Company</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>封闭Alpha</td>
+    </tr><tr>
+      <td class="num">287</td>
+      <td><a class="t-name" href="../tools/devin-voice.html">Devin Voice</a></td>
+      <td class="t-vendor">Cognition</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Devin订阅制</td>
+    </tr><tr>
+      <td class="num">288</td>
+      <td><a class="t-name" href="../tools/claude-dashboards.html">Claude Dashboards</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">数据分析与BI</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Claude Team包含</td>
+    </tr><tr>
+      <td class="num">289</td>
+      <td><a class="t-name" href="../tools/perplexity-pplx-embed-v2.html">Perplexity pplx-embed-v2</a></td>
+      <td class="t-vendor">Perplexity</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">290</td>
+      <td><a class="t-name" href="../tools/qoder-qbot.html">Qoder QBot</a></td>
+      <td class="t-vendor">阿里</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>订阅制</td>
+    </tr><tr>
+      <td class="num">291</td>
+      <td><a class="t-name" href="../tools/perplexity-time-machine.html">Perplexity Time Machine</a></td>
+      <td class="t-vendor">Perplexity</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">292</td>
+      <td><a class="t-name" href="../tools/microsoft-copilot-studio.html">Microsoft Copilot Studio</a></td>
+      <td class="t-vendor">微软</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>按消息/会话计费 + 订阅</td>
+    </tr><tr>
+      <td class="num">293</td>
+      <td><a class="t-name" href="../tools/salesforce-agentforce.html">Salesforce Agentforce</a></td>
+      <td class="t-vendor">Salesforce</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>按对话/积分计费 + 企业订阅</td>
+    </tr><tr>
+      <td class="num">294</td>
+      <td><a class="t-name" href="../tools/hebbia.html">Hebbia</a></td>
+      <td class="t-vendor">Hebbia</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制报价</td>
+    </tr><tr>
+      <td class="num">295</td>
+      <td><a class="t-name" href="../tools/adobe-acrobat-ai-assistant.html">Adobe Acrobat AI Assistant</a></td>
+      <td class="t-vendor">Adobe</td>
+      <td class="nowrap"><span class="tag">PDF与文档处理</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>含于Acrobat Pro订阅</td>
+    </tr><tr>
+      <td class="num">296</td>
+      <td><a class="t-name" href="../tools/kensho.html">Kensho</a></td>
+      <td class="t-vendor">S&amp;P Global</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">297</td>
+      <td><a class="t-name" href="../tools/eightfold.html">Eightfold</a></td>
+      <td class="t-vendor">Eightfold AI</td>
+      <td class="nowrap"><span class="tag">人力资源</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">298</td>
+      <td><a class="t-name" href="../tools/chatgpt-atlas.html">ChatGPT Atlas</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>ChatGPT Pro包含</td>
+    </tr><tr>
+      <td class="num">299</td>
+      <td><a class="t-name" href="../tools/deva-1.html">DEVA-1</a></td>
+      <td class="t-vendor">Unith</td>
+      <td class="nowrap"><span class="tag">数字人与虚拟形象</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制（Beta）</td>
+    </tr><tr>
+      <td class="num">300</td>
+      <td><a class="t-name" href="../tools/perplexity-decisions-api.html">Perplexity Decisions API</a></td>
+      <td class="t-vendor">Perplexity</td>
+      <td class="nowrap"><span class="tag">AI搜索研究</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">301</td>
+      <td><a class="t-name" href="../tools/mai-code-2.html">MAI Code 2</a></td>
+      <td class="t-vendor">微软</td>
+      <td class="nowrap"><span class="tag">编程开发</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>Microsoft订阅 + API</td>
+    </tr><tr>
+      <td class="num">302</td>
+      <td><a class="t-name" href="../tools/elevenlabs-huedini.html">ElevenLabs Huedini</a></td>
+      <td class="t-vendor">ElevenLabs</td>
+      <td class="nowrap"><span class="tag">图像编辑</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>ElevenLabs订阅额度</td>
+    </tr><tr>
+      <td class="num">303</td>
+      <td><a class="t-name" href="../tools/writer-com.html">Writer.com</a></td>
+      <td class="t-vendor">Writer</td>
+      <td class="nowrap"><span class="tag">写作与文案</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制报价</td>
+    </tr><tr>
+      <td class="num">304</td>
+      <td><a class="t-name" href="../tools/amazon-bedrock-agents.html">Amazon Bedrock Agents</a></td>
+      <td class="t-vendor">AWS</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>按调用量计费</td>
+    </tr><tr>
+      <td class="num">305</td>
+      <td><a class="t-name" href="../tools/thoughtspot-spotter.html">ThoughtSpot Spotter</a></td>
+      <td class="t-vendor">ThoughtSpot</td>
+      <td class="nowrap"><span class="tag">数据分析与BI</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>订阅制（企业报价）</td>
+    </tr><tr>
+      <td class="num">306</td>
+      <td><a class="t-name" href="../tools/luminance.html">Luminance</a></td>
+      <td class="t-vendor">Luminance</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制报价</td>
+    </tr><tr>
+      <td class="num">307</td>
+      <td><a class="t-name" href="../tools/workday-ai.html">Workday AI</a></td>
+      <td class="t-vendor">Workday</td>
+      <td class="nowrap"><span class="tag">人力资源</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>含于Workday订阅</td>
+    </tr><tr>
+      <td class="num">308</td>
+      <td><a class="t-name" href="../tools/looka.html">Looka</a></td>
+      <td class="t-vendor">Looka</td>
+      <td class="nowrap"><span class="tag">设计与创意</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>$20一次性购买Logo</td>
+    </tr><tr>
+      <td class="num">309</td>
+      <td><a class="t-name" href="../tools/yi-lightning.html">Yi-Lightning</a></td>
+      <td class="t-vendor">零一万物</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费（低价）</td>
+    </tr><tr>
+      <td class="num">310</td>
+      <td><a class="t-name" href="../tools/spellbook.html">Spellbook</a></td>
+      <td class="t-vendor">Spellbook</td>
+      <td class="nowrap"><span class="tag">金融与法律</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">311</td>
+      <td><a class="t-name" href="../tools/hirevue.html">HireVue</a></td>
+      <td class="t-vendor">HireVue</td>
+      <td class="nowrap"><span class="tag">人力资源</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">312</td>
+      <td><a class="t-name" href="../tools/langsmith-fleet.html">LangSmith Fleet</a></td>
+      <td class="t-vendor">LangChain</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">313</td>
+      <td><a class="t-name" href="../tools/muse-ember.html">Muse Ember</a></td>
+      <td class="t-vendor">Meta</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费</td>
+    </tr><tr>
+      <td class="num">314</td>
+      <td><a class="t-name" href="../tools/viddo-mcp.html">Viddo MCP</a></td>
+      <td class="t-vendor">Viddo</td>
+      <td class="nowrap"><span class="tag">视频编辑</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>按量计费</td>
+    </tr><tr>
+      <td class="num">315</td>
+      <td><a class="t-name" href="../tools/coursera-coach.html">Coursera Coach</a></td>
+      <td class="t-vendor">Coursera</td>
+      <td class="nowrap"><span class="tag">教育学习</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>含于部分Coursera订阅课程</td>
+    </tr><tr>
+      <td class="num">316</td>
+      <td><a class="t-name" href="../tools/hippocratic-ai.html">Hippocratic AI</a></td>
+      <td class="t-vendor">Hippocratic AI</td>
+      <td class="nowrap"><span class="tag">医疗健康</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制报价</td>
+    </tr><tr>
+      <td class="num">317</td>
+      <td><a class="t-name" href="../tools/seekout.html">SeekOut</a></td>
+      <td class="t-vendor">SeekOut</td>
+      <td class="nowrap"><span class="tag">人力资源</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业订阅报价</td>
+    </tr><tr>
+      <td class="num">318</td>
+      <td><a class="t-name" href="../tools/kagi-translate.html">Kagi Translate</a></td>
+      <td class="t-vendor">Kagi</td>
+      <td class="nowrap"><span class="tag">翻译与本地化</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>含于Kagi订阅</td>
+    </tr><tr>
+      <td class="num">319</td>
+      <td><a class="t-name" href="../tools/visenze.html">ViSenze</a></td>
+      <td class="t-vendor">ViSenze</td>
+      <td class="nowrap"><span class="tag">电商与商业</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">320</td>
+      <td><a class="t-name" href="../tools/clerk-io.html">Clerk.io</a></td>
+      <td class="t-vendor">Clerk</td>
+      <td class="nowrap"><span class="tag">电商与商业</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">321</td>
+      <td><a class="t-name" href="../tools/pymetrics.html">Pymetrics</a></td>
+      <td class="t-vendor">Pymetrics</td>
+      <td class="nowrap"><span class="tag">人力资源</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">322</td>
+      <td><a class="t-name" href="../tools/glean-agent-builder.html">Glean Agent Builder</a></td>
+      <td class="t-vendor">Glean</td>
+      <td class="nowrap"><span class="tag">智能体</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>企业定制</td>
+    </tr><tr>
+      <td class="num">323</td>
+      <td><a class="t-name" href="../tools/gpt-6-astra.html">GPT-6 Astra</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API $10/$50 每百万tokens（长上下文$20/$75）</td>
+    </tr><tr>
+      <td class="num">324</td>
+      <td><a class="t-name" href="../tools/gpt-6-1-sol.html">GPT-6.1 Sol</a></td>
+      <td class="t-vendor">OpenAI</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API $2/$10 每百万tokens（输入/输出）</td>
+    </tr><tr>
+      <td class="num">325</td>
+      <td><a class="t-name" href="../tools/claude-fable-5-1.html">Claude Fable 5.1</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API按量计费（与上代持平，缓存读取-75%）</td>
+    </tr><tr>
+      <td class="num">326</td>
+      <td><a class="t-name" href="../tools/claude-sonnet-5-5.html">Claude Sonnet 5.5</a></td>
+      <td class="t-vendor">Anthropic</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API $2/$10 每百万tokens（输入/输出）</td>
+    </tr><tr>
+      <td class="num">327</td>
+      <td><a class="t-name" href="../tools/qwen3-8-max.html">Qwen3.8-Max</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API $2/$6 每百万tokens（输入/输出）</td>
+    </tr><tr>
+      <td class="num">328</td>
+      <td><a class="t-name" href="../tools/wan-3-0-audio.html">Wan 3.0 Audio</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API 0.3/0.6/1.2元/秒</td>
+    </tr><tr>
+      <td class="num">329</td>
+      <td><a class="t-name" href="../tools/eleven-v4.html">Eleven v4</a></td>
+      <td class="t-vendor">ElevenLabs</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>$80/百万字符</td>
+    </tr><tr>
+      <td class="num">330</td>
+      <td><a class="t-name" href="../tools/wan-3-0.html">Wan 3.0</a></td>
+      <td class="t-vendor">阿里巴巴</td>
+      <td class="nowrap"><span class="tag">视频生成</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API 0.3/0.6/1.2元/秒（480P/720P/1080P）</td>
+    </tr><tr>
+      <td class="num">331</td>
+      <td><a class="t-name" href="../tools/eleven-v4-turbo.html">Eleven v4 Turbo</a></td>
+      <td class="t-vendor">ElevenLabs</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>$80/百万字符</td>
+    </tr><tr>
+      <td class="num">332</td>
+      <td><a class="t-name" href="../tools/seed-tts-3-0.html">Seed TTS 3.0</a></td>
+      <td class="t-vendor">字节跳动(火山引擎)</td>
+      <td class="nowrap"><span class="tag">语音与音乐</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>$20/百万字符</td>
+    </tr><tr>
+      <td class="num">333</td>
+      <td><a class="t-name" href="../tools/muse-spark-1-3.html">Muse Spark 1.3</a></td>
+      <td class="t-vendor">Meta</td>
+      <td class="nowrap"><span class="tag">大语言模型</span></td>
+      <td class="nowrap">💎</td>
+      <td class="num nowrap">—</td>
+      <td>API $1.25/$4.25 每百万tokens（贡献者价$0.10/$0.20）</td>
+    </tr></tbody>
+  </table></div>
+</div>
+<div class="ad-slot"><b>广告位</b><span>定价对比页广告容器</span></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-links">
+    <a href="../index.html">首页</a>
+    <a href="../compare/pricing.html">定价对比表</a>
+    <a href="../rankings/free.html">免费工具榜</a>
+    <a href="../rankings/paid.html">付费工具榜</a>
+    <a href="../decisions/">选型指南</a>
+    <a href="../sitemap.xml">站点地图</a>
+  </div>
+  <p>AI超市 © 2026 · 收录 333 款主流AI工具 · 最近更新 2026-12-16 · 每日更新 · 拒绝套壳站</p>
+  <p>本站仅做工具收录和介绍，各工具版权归原作者所有；价格与功能以官网为准。</p>
+</div></footer>
+</body>
+</html>

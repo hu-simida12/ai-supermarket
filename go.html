@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>正在跳转… | AI超市</title>
+<link rel="stylesheet" href="/ai-supermarket/assets/site.css">
+<style>
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+  .jump{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:34px 30px;text-align:center;max-width:420px;width:100%}
+  .jump .ic{font-size:2.4rem;margin-bottom:12px}
+  .jump h1{font-size:1.15rem;font-weight:600;margin-bottom:8px}
+  .jump p{color:#94a3b8;font-size:.86rem;margin-bottom:18px}
+  .jump .steps{text-align:left;font-size:.84rem;color:#cbd5e1;background:#243349;border-radius:10px;padding:14px 16px;margin-bottom:18px}
+  .jump .steps b{color:#a78bfa}
+  .jump .btn{display:block;text-align:center}
+</style>
+</head>
+<body>
+<div class="jump">
+  <div class="ic">🔗</div>
+  <h1 id="ttl">正在前往工具官网</h1>
+  <p id="msg">即将自动跳转，请稍候…</p>
+  <div class="steps" id="steps" style="display:none">
+    <b>如果 3 秒内没有自动跳转：</b><br>
+    · 点击下方按钮手动前往<br>
+    · 或长按/选中上面的链接复制到浏览器<br>
+    · 回到微信请点右上角「⋯」→「在浏览器打开」
+  </div>
+  <a class="btn btn-primary" id="go" href="#">继续前往官网 →</a>
+</div>
+<script>
+/* 联盟跳转页：先落 90 天 cookie 再跳转，保证返佣归因不因参数丢失而断链 */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var u = q.get('u') || '';
+  var ref = q.get('ref') || '';
+  var tid = q.get('t') || '';
+
+  function setCookie(name, val, days) {
+    var d = new Date(); d.setTime(d.getTime() + days * 24 * 3600 * 1000);
+    document.cookie = name + '=' + encodeURIComponent(val) + ';path=/;max-age=' + days * 24 * 3600 + ';SameSite=Lax';
+  }
+  if (ref) {
+    setCookie('aisup_ref', ref, 90);
+    try { localStorage.setItem('aisup_ref', ref); } catch (e) {}
+  }
+  if (tid) {
+    setCookie('aisup_tool', tid, 90);
+    try { localStorage.setItem('aisup_last_tool', tid); } catch (e) {}
+  }
+
+  /* 目标地址带上的推广参数（ref / 通过来源渠道） */
+  function buildTarget() {
+    if (!u) return '';
+    var target = u;
+    try {
+      var url = new URL(u);
+      if (ref) {
+        var hasRef = false;
+      url.searchParams.forEach(function (v, k) { if (k.toLowerCase() === 'ref' || k.toLowerCase() === 'via' || k.toLowerCase() === 'refid') hasRef = true; });
+      if (!hasRef) url.searchParams.set('ref', ref);
+      var src = q.get('utm_source') || '';
+      if (src) url.searchParams.set('utm_source', src);
+      target = url.toString();
+    } catch (e) { /* 非法 URL 则原样跳转 */ }
+    return target;
+  }
+
+  var target = buildTarget();
+  var link = document.getElementById('go');
+  link.href = target || '#';
+
+  if (!u) {
+    document.getElementById('ttl').textContent = '链接参数缺失';
+    document.getElementById('msg').textContent = '请从 AI超市 首页重新选择工具。';
+    document.getElementById('steps').style.display = 'block';
+    return;
+  }
+
+  document.getElementById('msg').textContent = '正在跳转到工具官网…';
+  setTimeout(function () { location.replace(target); }, 600);
+})();
+</script>
+</body>
+</html>

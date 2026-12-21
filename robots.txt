@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hu-simida12.github.io/ai-supermarket/sitemap.xml

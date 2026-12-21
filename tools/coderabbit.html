@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CodeRabbit - 编程开发工具 | AI超市</title>
+<meta name="description" content="AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/GitLab与多语言。">
+<meta name="keywords" content="CodeRabbit,CodeRabbit,编程开发,AI工具">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI超市">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="CodeRabbit - 编程开发工具 | AI超市">
+<meta property="og:description" content="AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/GitLab与多语言。">
+<meta property="og:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hu-simida12.github.io/ai-supermarket/tools/coderabbit.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CodeRabbit - 编程开发工具 | AI超市">
+<meta name="twitter:description" content="AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/GitLab与多语言。">
+<meta name="twitter:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<link rel="canonical" href="https://hu-simida12.github.io/ai-supermarket/tools/coderabbit.html">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"CodeRabbit","applicationCategory":"编程开发","operatingSystem":"Web","url":"https://hu-simida12.github.io/ai-supermarket/tools/coderabbit.html","description":"AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/GitLab与多语言。","publisher":{"@type":"Organization","name":"CodeRabbit"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.4,"bestRating":5,"ratingCount":88},"offers":{"@type":"Offer","price":"12","priceCurrency":"USD","description":"免费额度 + Pro $12/月起"},"featureList":"PR逐行审查、一键修复、安全检测、多语言、Git集成"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CodeRabbit 免费吗？","acceptedAnswer":{"@type":"Answer","text":"提供免费使用方式（免费版 / 免费额度 / 免费开源）。免费额度 + Pro $12/月起"}},{"@type":"Question","name":"CodeRabbit 适合做什么？","acceptedAnswer":{"@type":"Answer","text":"AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/GitLab与多语言。 主要能力包括：PR逐行审查、一键修复、安全检测、多语言。"}},{"@type":"Question","name":"CodeRabbit 一个月大概要花多少钱？","acceptedAnswer":{"@type":"Answer","text":"按页面收录的价格信息，最低月付约 $12（免费额度 + Pro $12/月起）。实际以官网最新价格为准。"}},{"@type":"Question","name":"CodeRabbit 的同类工具有哪些？","acceptedAnswer":{"@type":"Answer","text":"在本站「编程开发」分类页可横向对比同品类工具的评分、定价与免费情况。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://hu-simida12.github.io/ai-supermarket/"},{"@type":"ListItem","position":2,"name":"编程开发","item":"https://hu-simida12.github.io/ai-supermarket/categories/code.html"},{"@type":"ListItem","position":3,"name":"CodeRabbit","item":"https://hu-simida12.github.io/ai-supermarket/tools/coderabbit.html"}]}]}</script>
+
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){t=document.createElement('div');t.id='__toast';
+      t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:11px 20px;border-radius:99px;font-size:.86rem;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center';
+      document.body.appendChild(t);}
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.opacity='0';},2200);
+  }
+  window.__toast=toast;
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea');ta.value=text;
+      ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);
+      ta.select();var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);ok?res():rej();
+    });
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-share],[data-copy],[data-qr]');if(!el)return;
+    var url=el.getAttribute('data-url')||location.href;
+    var title=el.getAttribute('data-title')||document.title;
+    if(el.hasAttribute('data-share')){
+      if(navigator.share){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      }else{
+        copy(title+' '+url).then(function(){toast('链接与文案已复制，粘贴到微信/抖音/信息即可');})
+        .catch(function(){toast('复制失败，请手动复制地址栏');});
+      }
+      return;
+    }
+    if(el.hasAttribute('data-copy')){
+      copy(url).then(function(){toast('✅ 链接已复制');}).catch(function(){toast('复制失败'));});
+      return;
+    }
+    if(el.hasAttribute('data-qr')){
+      var host=document.getElementById('__qrhost');
+      if(!host){host=document.createElement('div');host.id='__qrhost';
+        host.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px';
+        host.innerHTML='<div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;text-align:center;max-width:320px"><div id="__qrimg"></div><p style="color:#94a3b8;font-size:.82rem;margin-top:12px">扫码在手机上打开</p><button class="btn btn-sm" onclick="this.closest(\'#__qrhost\').remove()">关闭</button></div>';
+        document.body.appendChild(host);
+        host.addEventListener('click',function(ev){if(ev.target===host)host.remove();});}
+      var box=document.getElementById('__qrimg');box.innerHTML='';
+      if(window.QRCode){
+        new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }else{
+        box.innerHTML='<p style="color:#94a3b8;font-size:.8rem">二维码组件加载中…</p>';
+        setTimeout(function(){if(window.QRCode)new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});},600);
+      }
+    }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html">
+    <span class="logo-icon">🛒</span>
+    <span><span class="logo-t">AI超市</span><br><span class="logo-s">AI TOOLS MARKET</span></span>
+  </a>
+  <nav class="head-right">
+    <a class="btn btn-sm" href="../index.html">🏪 全部工具</a>
+    <a class="btn btn-sm" href="../compare/pricing.html">💰 定价对比</a>
+    <a class="btn btn-sm" href="../rankings/free.html">🆓 免费榜</a>
+    <a class="btn btn-sm" href="../rankings/paid.html">💎 付费榜</a>
+    <a class="btn btn-sm" href="../decisions/">🧭 选型指南</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="crumb"><a href="../">首页</a> › <a href="../categories/code.html">编程开发</a> › CodeRabbit</div>
+<div class="tool-hero">
+  <div class="ic">💻</div>
+  <div style="flex:1;min-width:220px">
+    <h1>CodeRabbit</h1>
+    <div class="vendor">CodeRabbit · 编程开发</div>
+    <div class="rate">★★★★☆ 4.4 / 5.0 <span class="tag tag-free">有免费版</span></div>
+    <div class="tags"><span class="tag">代码审查</span><span class="tag">GitHub</span><span class="tag tag-free">免费</span><span class="tag tag-cat">编程开发</span></div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-primary" data-share data-title="CodeRabbit · AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/G" data-url="https://hu-simida12.github.io/ai-supermarket/tools/coderabbit.html">📤 分享此页</button>
+  <button class="btn" data-copy data-url="https://hu-simida12.github.io/ai-supermarket/tools/coderabbit.html">🔗 复制链接</button>
+  <a class="btn" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Ftools%2Fcoderabbit.html&title=CodeRabbit%20%C2%B7%20AI%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E5%B7%A5%E5%85%B7%EF%BC%8C%E5%9C%A8PR%E4%B8%AD%E9%80%90%E8%A1%8C%E7%BB%99%E5%87%BA%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%E3%80%81%E5%8F%AF%E4%B8%80%E9%94%AE%E5%BA%94%E7%94%A8%E4%BF%AE%E5%A4%8D%EF%BC%8C%E6%94%AF%E6%8C%81GitHub%2FG" target="_blank" rel="noopener">📢 微博</a>
+  <a class="btn" href="https://www.douyin.com/search/CodeRabbit%20%C2%B7%20AI%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E5%B7%A5%E5%85%B7%EF%BC%8C%E5%9C%A8PR%E4%B8%AD%E9%80%90%E8%A1%8C%E7%BB%99%E5%87%BA%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%E3%80%81%E5%8F%AF%E4%B8%80%E9%94%AE%E5%BA%94%E7%94%A8%E4%BF%AE%E5%A4%8D%EF%BC%8C%E6%94%AF%E6%8C%81GitHub%2FG" target="_blank" rel="noopener">🎵 抖音</a>
+  <a class="btn" href="sms:?body=CodeRabbit%20%C2%B7%20AI%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E5%B7%A5%E5%85%B7%EF%BC%8C%E5%9C%A8PR%E4%B8%AD%E9%80%90%E8%A1%8C%E7%BB%99%E5%87%BA%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81%E3%80%81%E5%8F%AF%E4%B8%80%E9%94%AE%E5%BA%94%E7%94%A8%E4%BF%AE%E5%A4%8D%EF%BC%8C%E6%94%AF%E6%8C%81GitHub%2FG%20https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Ftools%2Fcoderabbit.html">💬 信息</a>
+  <button class="btn" data-qr data-url="https://hu-simida12.github.io/ai-supermarket/tools/coderabbit.html">📱 二维码</button>
+</div>
+
+<div class="card">
+  <h2>📝 简介</h2>
+  <p>AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/GitLab与多语言。</p>
+</div>
+
+<div class="card">
+  <h2>💰 定价</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>档位</th><th>价格</th><th>说明</th></tr></thead>
+    <tbody><tr><td class="nowrap">免费版</td><td class="num nowrap">免费</td><td>可免费使用</td></tr><tr><td class="nowrap">Pro</td><td class="num nowrap">$12/月</td><td>$12/月起</td></tr></tbody>
+  </table></div>
+  <p class="note">价格为 2026-12-16 收录时的公开信息，随厂商调整而变化，请以官网最新价格为准。</p>
+</div>
+
+<div class="card">
+  <h2>✨ 核心功能</h2>
+  <ul class="feat"><li>PR逐行审查</li><li>一键修复</li><li>安全检测</li><li>多语言</li><li>Git集成</li></ul>
+</div>
+
+<div class="card">
+  <h2>🧭 选型结论：适合谁 / 不适合谁</h2>
+  <div class="decision">
+    <div class="dec-box good"><h4>✅ 适合</h4><ul><li>预算有限、想先试用再决策的场景</li><li>需要嵌入自有系统的开发者</li><li>想先免费跑通流程再评估付费</li></ul></div>
+    <div class="dec-box bad"><h4>⚠️ 不适合</h4><ul><li>要求开箱即用、不愿再自行调参的场景</li></ul></div>
+  </div>
+  <p class="note">结论依据本站收录的公开信息（简介、核心功能、定价形态）推导，非厂商宣称，仅供缩小选择范围。</p>
+</div>
+
+<div class="card">
+  <h2>🔄 同类对比 · 编程开发</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>工具</th><th>评分</th><th>免费</th><th>定价</th></tr></thead>
+    <tbody><tr>
+      <td><a class="t-name" href="../tools/cursor.html">Cursor</a><div class="t-vendor">Anysphere</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/cursor-1-6.html">Cursor 1.6</a><div class="t-vendor">Cursor</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$20/月 + 企业版</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/github-copilot.html">GitHub Copilot</a><div class="t-vendor">GitHub/Microsoft</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Individual $10/月 + Busines</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/gpt-5-3-codex.html">GPT-5.3 Codex</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">API按量计费</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/grok-build.html">Grok Build</a><div class="t-vendor">xAI</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">桌面订阅制（并入X订阅体系）</td>
+    </tr><tr>
+      <td><a class="t-name" href="../tools/claude-code.html">Claude Code</a><div class="t-vendor">Anthropic</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">API按量计费</td>
+    </tr></tbody>
+  </table></div>
+</div>
+
+<div class="card">
+  <h2>❓ 常见问题</h2>
+  <div class="faq-item"><div class="faq-q">CodeRabbit 免费吗？</div><div class="faq-a">提供免费使用方式（免费版 / 免费额度 / 免费开源）。免费额度 + Pro $12/月起</div></div><div class="faq-item"><div class="faq-q">CodeRabbit 适合做什么？</div><div class="faq-a">AI代码审查工具，在PR中逐行给出审查意见、可一键应用修复，支持GitHub/GitLab与多语言。 主要能力包括：PR逐行审查、一键修复、安全检测、多语言。</div></div><div class="faq-item"><div class="faq-q">CodeRabbit 一个月大概要花多少钱？</div><div class="faq-a">按页面收录的价格信息，最低月付约 $12（免费额度 + Pro $12/月起）。实际以官网最新价格为准。</div></div><div class="faq-item"><div class="faq-q">CodeRabbit 的同类工具有哪些？</div><div class="faq-a">在本站「编程开发」分类页可横向对比同品类工具的评分、定价与免费情况。</div></div>
+</div>
+
+<div class="card">
+  <h2>🔗 官方入口</h2>
+  <a class="btn btn-primary" href="https://coderabbit.ai" target="_blank" rel="noopener nofollow">🔗 访问 CodeRabbit 官网</a>
+  <p class="note">本站仅做工具收录和介绍，各工具版权归原作者所有。官网内容与本站无关。</p>
+</div>
+
+<div class="ad-slot"><b>广告位</b><span>此处预留广告容器（可放置工具厂商推广）</span></div>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-links">
+    <a href="../index.html">首页</a>
+    <a href="../compare/pricing.html">定价对比表</a>
+    <a href="../rankings/free.html">免费工具榜</a>
+    <a href="../rankings/paid.html">付费工具榜</a>
+    <a href="../decisions/">选型指南</a>
+    <a href="../sitemap.xml">站点地图</a>
+  </div>
+  <p>AI超市 © 2026 · 收录 333 款主流AI工具 · 最近更新 2026-12-16 · 每日更新 · 拒绝套壳站</p>
+  <p>本站仅做工具收录和介绍，各工具版权归原作者所有；价格与功能以官网为准。</p>
+</div></footer>
+</body>
+</html>

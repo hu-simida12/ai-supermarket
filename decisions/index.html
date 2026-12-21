@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>按任务选型指南：AI工具怎么挑 | AI超市</title>
+<meta name="description" content="AI超市按任务给出 AI 工具选型结论：日常问答、写代码、生成图片与视频、数据分析等 16 类需求的关键约束与推荐工具对比。">
+<meta name="keywords" content="AI工具怎么选,AI工具选型,AI工具推荐,选型指南">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI超市">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="按任务选型指南：AI工具怎么挑 | AI超市">
+<meta property="og:description" content="AI超市按任务给出 AI 工具选型结论：日常问答、写代码、生成图片与视频、数据分析等 16 类需求的关键约束与推荐工具对比。">
+<meta property="og:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hu-simida12.github.io/ai-supermarket/decisions/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="按任务选型指南：AI工具怎么挑 | AI超市">
+<meta name="twitter:description" content="AI超市按任务给出 AI 工具选型结论：日常问答、写代码、生成图片与视频、数据分析等 16 类需求的关键约束与推荐工具对比。">
+<meta name="twitter:image" content="https://hu-simida12.github.io/ai-supermarket/assets/og.png">
+<link rel="canonical" href="https://hu-simida12.github.io/ai-supermarket/decisions/">
+
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"怎么从 AI 工具导航站里选出合适的工具？","acceptedAnswer":{"@type":"Answer","text":"先定任务与关键约束（如是否需要免费、是否要私有化、是否要中文界面），再进入对应分类横向比较同品类工具的评分、定价与\"不适合谁\"，最后用免费版跑通真实任务再决定付费。收录量本身不是质量指标。"}},{"@type":"Question","name":"免费 AI 工具和付费 AI 工具怎么选？","acceptedAnswer":{"@type":"Answer","text":"本站 333 款工具中，220 款提供免费版或免费额度。建议先用免费版验证流程是否跑得通，再判断付费档位带来的增量是否值得。"}}]}</script>
+
+<script>
+(function(){
+  function toast(msg){
+    var t=document.getElementById('__toast');
+    if(!t){t=document.createElement('div');t.id='__toast';
+      t.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:11px 20px;border-radius:99px;font-size:.86rem;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;max-width:86vw;text-align:center';
+      document.body.appendChild(t);}
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.opacity='0';},2200);
+  }
+  window.__toast=toast;
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var ta=document.createElement('textarea');ta.value=text;
+      ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);
+      ta.select();var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);ok?res():rej();
+    });
+  }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-share],[data-copy],[data-qr]');if(!el)return;
+    var url=el.getAttribute('data-url')||location.href;
+    var title=el.getAttribute('data-title')||document.title;
+    if(el.hasAttribute('data-share')){
+      if(navigator.share){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      }else{
+        copy(title+' '+url).then(function(){toast('链接与文案已复制，粘贴到微信/抖音/信息即可');})
+        .catch(function(){toast('复制失败，请手动复制地址栏');});
+      }
+      return;
+    }
+    if(el.hasAttribute('data-copy')){
+      copy(url).then(function(){toast('✅ 链接已复制');}).catch(function(){toast('复制失败'));});
+      return;
+    }
+    if(el.hasAttribute('data-qr')){
+      var host=document.getElementById('__qrhost');
+      if(!host){host=document.createElement('div');host.id='__qrhost';
+        host.style.cssText='position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px';
+        host.innerHTML='<div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px;text-align:center;max-width:320px"><div id="__qrimg"></div><p style="color:#94a3b8;font-size:.82rem;margin-top:12px">扫码在手机上打开</p><button class="btn btn-sm" onclick="this.closest(\'#__qrhost\').remove()">关闭</button></div>';
+        document.body.appendChild(host);
+        host.addEventListener('click',function(ev){if(ev.target===host)host.remove();});}
+      var box=document.getElementById('__qrimg');box.innerHTML='';
+      if(window.QRCode){
+        new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }else{
+        box.innerHTML='<p style="color:#94a3b8;font-size:.8rem">二维码组件加载中…</p>';
+        setTimeout(function(){if(window.QRCode)new QRCode(box,{text:url,width:200,height:200,colorDark:'#0f172a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});},600);
+      }
+    }
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="../index.html">
+    <span class="logo-icon">🛒</span>
+    <span><span class="logo-t">AI超市</span><br><span class="logo-s">AI TOOLS MARKET</span></span>
+  </a>
+  <nav class="head-right">
+    <a class="btn btn-sm" href="../index.html">🏪 全部工具</a>
+    <a class="btn btn-sm" href="../compare/pricing.html">💰 定价对比</a>
+    <a class="btn btn-sm" href="../rankings/free.html">🆓 免费榜</a>
+    <a class="btn btn-sm" href="../rankings/paid.html">💎 付费榜</a>
+    <a class="btn btn-sm" href="../decisions/">🧭 选型指南</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="crumb"><a href="../">首页</a> › 选型指南</div>
+<div class="page-hero">
+  <h1>🧭 按任务选型：先定需求，再挑工具</h1>
+  <p>导航站最容易被忽略的一点：<b>收录量不是选择依据</b>。先明确你要完成的任务和关键约束，再从对应分类里横向比。下面是本站 333 款工具对应的选型结论。</p>
+</div>
+<div class="actions">
+  <button class="btn btn-primary" data-share data-title="AI超市 · 按任务选型指南" data-url="https://hu-simida12.github.io/ai-supermarket/decisions/">📤 分享此页</button>
+  <button class="btn" data-copy data-url="https://hu-simida12.github.io/ai-supermarket/decisions/">🔗 复制链接</button>
+  <a class="btn" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Fdecisions%2F&title=AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E6%8C%89%E4%BB%BB%E5%8A%A1%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97" target="_blank" rel="noopener">📢 微博</a>
+  <a class="btn" href="https://www.douyin.com/search/AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E6%8C%89%E4%BB%BB%E5%8A%A1%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97" target="_blank" rel="noopener">🎵 抖音</a>
+  <a class="btn" href="sms:?body=AI%E8%B6%85%E5%B8%82%20%C2%B7%20%E6%8C%89%E4%BB%BB%E5%8A%A1%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97%20https%3A%2F%2Fhu-simida12.github.io%2Fai-supermarket%2Fdecisions%2F">💬 信息</a>
+  <button class="btn" data-qr data-url="https://hu-simida12.github.io/ai-supermarket/decisions/">📱 二维码</button>
+</div>
+<div class="card">
+  <h2>💬 任务：日常问答、写作与办公</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>回答质量 + 中文体验 + 文件处理。该分类共 16 款，其中 16 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/chatgpt.html">ChatGPT</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.9</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Plus $20/月 + Pro </td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/claude.html">Claude</a><div class="t-vendor">Anthropic</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月 + Team </td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/claude-4-6.html">Claude 4.6</a><div class="t-vendor">Anthropic</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/gemini-3-pro.html">Gemini 3 Pro</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Advanced</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/deepseek.html">DeepSeek</a><div class="t-vendor">深度求索</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/chat.html">查看AI对话助手全部 16 款 →</a></p>
+</div><div class="card">
+  <h2>💻 任务：写代码、补全与调试</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>IDE 集成 + 代码理解深度 + 是否支持私有化。该分类共 28 款，其中 19 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/cursor.html">Cursor</a><div class="t-vendor">Anysphere</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/cursor-1-6.html">Cursor 1.6</a><div class="t-vendor">Cursor</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$20/月 + 企业版</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/github-copilot.html">GitHub Copilot</a><div class="t-vendor">GitHub/Microsoft</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Individual $10/月 + Bus</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/gpt-5-3-codex.html">GPT-5.3 Codex</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">API按量计费</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/grok-build.html">Grok Build</a><div class="t-vendor">xAI</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">桌面订阅制（并入X订阅体系）</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/code.html">查看编程开发全部 28 款 →</a></p>
+</div><div class="card">
+  <h2>🎨 任务：生成图片、做配图</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>风格控制 + 出图速度 + 商用授权。该分类共 22 款，其中 13 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/midjourney.html">Midjourney</a><div class="t-vendor">Midjourney Inc.</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Basic $10/月 + Standard</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/flux-3-image.html">FLUX 3 Image</a><div class="t-vendor">Black Forest Labs</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$0.041–$0.607/张</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/ideogram-4-5.html">Ideogram 4.5</a><div class="t-vendor">Ideogram</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$0.008–$0.22/张</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/dall-e-3.html">DALL·E 3</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">ChatGPT Plus包含 + API</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/gpt-image-2-5.html">GPT Image 2.5</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">API按量计费 + ChatGPT包含</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/image.html">查看图像生成全部 22 款 →</a></p>
+</div><div class="card">
+  <h2>🎬 任务：生成短视频素材</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>时长与分辨率 + 运动一致性 + 成本。该分类共 29 款，其中 21 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/veo-3-1.html">Veo 3.1</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">API约$0.05–0.40/秒 + Flo</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/veo-3-1-pro.html">Veo 3.1 Pro</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">API约$0.05–0.40/秒 + Flo</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/可灵-kling-4-0.html">可灵(Kling) 4.0</a><div class="t-vendor">快手</div></td>
+      <td class="num">4.8</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费积分 + $8.80/月起</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/sora.html">Sora</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">已停止服务</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/wan-3-0-audio.html">Wan 3.0 Audio</a><div class="t-vendor">阿里巴巴</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">API 0.3/0.6/1.2元/秒</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/video.html">查看视频生成全部 29 款 →</a></p>
+</div><div class="card">
+  <h2>✍️ 任务：写文案、邮件与长文</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>模板丰富度 + 长文连贯 + 查重。该分类共 10 款，其中 7 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/grammarly.html">Grammarly</a><div class="t-vendor">Grammarly</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Premium $12/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/jasper-ai.html">Jasper.ai</a><div class="t-vendor">Jasper</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Creator $49/月 + Pro $6</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/quillbot.html">QuillBot</a><div class="t-vendor">QuillBot</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Premium约$9.95/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/wordtune.html">Wordtune</a><div class="t-vendor">AI21 Labs</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $24.99/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/秘塔写作猫.html">秘塔写作猫</a><div class="t-vendor">秘塔科技</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + 会员</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/writing.html">查看写作与文案全部 10 款 →</a></p>
+</div><div class="card">
+  <h2>📊 任务：做 PPT、表格与文档</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>成品美观度 + 导出格式 + 协作。该分类共 13 款，其中 10 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/microsoft-365-copilot.html">Microsoft 365 Copilot</a><div class="t-vendor">微软</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">约$21/用户/月（Copilot Busi</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/zapier.html">Zapier</a><div class="t-vendor">Zapier</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Starter $19.99/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/fathom.html">Fathom</a><div class="t-vendor">Fathom</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费永久 + Premium $16/用户/</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/notion-ai.html">Notion AI</a><div class="t-vendor">Notion</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$10/月（AI附加）</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/gamma.html">Gamma</a><div class="t-vendor">Gamma</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Plus $10/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/office.html">查看办公效率全部 13 款 →</a></p>
+</div><div class="card">
+  <h2>🤖 任务：让 AI 自主执行多步任务</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>工具调用能力 + 稳定性 + 是否可控。该分类共 34 款，其中 17 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/manus-156.html">Manus</a><div class="t-vendor">Manus</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">邀请制 + 付费</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/sora-2.html">Sora 2</a><div class="t-vendor">OpenAI</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">ChatGPT Pro包含</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/workbuddy.html">WorkBuddy</a><div class="t-vendor">CodeBuddy</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + 企业版</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/claude-cowork.html">Claude Cowork</a><div class="t-vendor">Anthropic</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Claude Pro包含</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/nano-banana-pro.html">Nano Banana Pro</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费使用</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/agent.html">查看智能体全部 34 款 →</a></p>
+</div><div class="card">
+  <h2>🎵 任务：配音、作曲与转写</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>音色自然度 + 语言覆盖 + 商用授权。该分类共 20 款，其中 16 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/elevenlabs.html">ElevenLabs</a><div class="t-vendor">ElevenLabs</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Starter $5/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/eleven-v4.html">Eleven v4</a><div class="t-vendor">ElevenLabs</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$80/百万字符</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/gemini-4-live.html">Gemini 4 Live</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">Gemini免费档 + Google AI订</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/suno-ai.html">Suno AI</a><div class="t-vendor">Suno</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $10/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/eleven-v4-turbo.html">Eleven v4 Turbo</a><div class="t-vendor">ElevenLabs</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$80/百万字符</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/voice.html">查看语音与音乐全部 20 款 →</a></p>
+</div><div class="card">
+  <h2>🔬 任务：带引言的深度检索与研究</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>信源质量 + 是否给引用 + 深度。该分类共 18 款，其中 14 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/perplexity-ai.html">Perplexity AI</a><div class="t-vendor">Perplexity</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/notebooklm.html">NotebookLM</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/kagi.html">Kagi</a><div class="t-vendor">Kagi</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">$5/月（300次搜索）起</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/perplexity-comet.html">Perplexity Comet</a><div class="t-vendor">Perplexity</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/google-ai-mode.html">Google AI Mode</a><div class="t-vendor">Google</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Google AI Pro $19</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/search.html">查看AI搜索研究全部 18 款 →</a></p>
+</div><div class="card">
+  <h2>📄 任务：读 PDF、提取与问答</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>长文档处理 + 引用定位 + 批量。该分类共 5 款，其中 4 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/chatpdf.html">ChatPDF</a><div class="t-vendor">ChatPDF</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Plus $19.99/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/adobe-acrobat-ai-assistant.html">Adobe Acrobat AI Assistant</a><div class="t-vendor">Adobe</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">含于Acrobat Pro订阅</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/sharly-ai.html">Sharly AI</a><div class="t-vendor">Sharly</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/updf.html">UPDF</a><div class="t-vendor">Superace</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $29.99/年</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/pdf-ai.html">PDF.ai</a><div class="t-vendor">PDF.ai</div></td>
+      <td class="num">4.2</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $15/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/pdf.html">查看PDF与文档处理全部 5 款 →</a></p>
+</div><div class="card">
+  <h2>📉 任务：数据分析与出图</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>自然语言问数 + 图表质量 + 连接器。该分类共 7 款，其中 3 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/tableau.html">Tableau</a><div class="t-vendor">Salesforce</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Creator $75/人/月</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/power-bi.html">Power BI</a><div class="t-vendor">Microsoft</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $10/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/claude-dashboards.html">Claude Dashboards</a><div class="t-vendor">Anthropic</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Claude Team包含</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/julius-ai.html">Julius AI</a><div class="t-vendor">Julius</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/thoughtspot-spotter.html">ThoughtSpot Spotter</a><div class="t-vendor">ThoughtSpot</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">订阅制（企业报价）</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/data.html">查看数据分析与BI全部 7 款 →</a></p>
+</div><div class="card">
+  <h2>🧊 任务：3D 生成与虚拟制作</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>格式输出 + 商用授权 + 工作流兼容。该分类共 10 款，其中 10 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/meshy-ai.html">Meshy AI</a><div class="t-vendor">Meshy</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $20/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/hi3d-agent.html">Hi3D Agent</a><div class="t-vendor">数美万物(Math Magic)</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/spline.html">Spline</a><div class="t-vendor">Spline</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费编辑器 + Pro订阅（含AI积分）</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/rodin.html">Rodin</a><div class="t-vendor">Hyper3D</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/luma-genie.html">Luma Genie</a><div class="t-vendor">Luma AI</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/3d.html">查看3D与虚拟制作全部 10 款 →</a></p>
+</div><div class="card">
+  <h2>⚡ 任务：无代码串起工作流</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>触发器 + 集成数量 + 稳定性。该分类共 7 款，其中 7 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/make.html">Make</a><div class="t-vendor">Make (Integromat)</div></td>
+      <td class="num">4.6</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Core $9/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/n8n.html">n8n</a><div class="t-vendor">n8n</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费开源 + Cloud $20/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/relevance-ai.html">Relevance AI</a><div class="t-vendor">Relevance AI</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $39/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/lindy.html">Lindy</a><div class="t-vendor">Lindy</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费额度 + 订阅制</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/bardeen.html">Bardeen</a><div class="t-vendor">Bardeen</div></td>
+      <td class="num">4.2</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $15/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/automation.html">查看自动化与无代码全部 7 款 →</a></p>
+</div><div class="card">
+  <h2>📈 任务：营销文案与素材生成</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>批量能力 + 素材合规 + 投放适配。该分类共 8 款，其中 5 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/clay.html">Clay</a><div class="t-vendor">Clay</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $149/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/hubspot-breeze.html">HubSpot Breeze</a><div class="t-vendor">HubSpot</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费CRM + Starter约$7/席位/</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/adcreative-ai.html">AdCreative.ai</a><div class="t-vendor">AdCreative</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Starter $29/月</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/copy-ai-gtm.html">Copy.ai GTM</a><div class="t-vendor">Copy.ai</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/apollo-io.html">Apollo.io</a><div class="t-vendor">Apollo</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费额度 + 付费约$49/月起</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/marketing.html">查看营销与销售全部 8 款 →</a></p>
+</div><div class="card">
+  <h2>🎯 任务：设计与创意产出</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>可控性 + 可编辑输出 + 素材量。该分类共 12 款，其中 8 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/figma-ai.html">Figma AI</a><div class="t-vendor">Figma</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $12/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/recraft.html">Recraft</a><div class="t-vendor">Recraft</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro $12/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/framer-ai.html">Framer AI</a><div class="t-vendor">Framer</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费起 + 付费约$20/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/beautiful-ai.html">Beautiful.ai</a><div class="t-vendor">Beautiful.ai</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">Pro $12/月</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/lovart.html">Lovart</a><div class="t-vendor">Lovart</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Pro</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/design.html">查看设计与创意全部 12 款 →</a></p>
+</div><div class="card">
+  <h2>👤 任务：数字人与虚拟形象</h2>
+  <p style="margin-bottom:12px"><b>选型关键：</b>形象一致性 + 口型 + 成本。该分类共 10 款，其中 8 款有免费版。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>推荐</th><th>工具</th><th>评分</th><th>免费</th><th>定价</th><th>适合</th></tr></thead>
+    <tbody><tr>
+      <td class="num">1</td>
+      <td><a class="t-name" href="../tools/heygen.html">HeyGen</a><div class="t-vendor">HeyGen</div></td>
+      <td class="num">4.7</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + Creator $29/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">2</td>
+      <td><a class="t-name" href="../tools/character-ai.html">Character.AI</a><div class="t-vendor">Character Technologies</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + c.ai+ $9.99/月</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">3</td>
+      <td><a class="t-name" href="../tools/tavus-griffin.html">Tavus Griffin</a><div class="t-vendor">Tavus</div></td>
+      <td class="num">4.5</td>
+      <td class="nowrap">💎 付费</td>
+      <td class="nowrap">API按量计费</td>
+      <td>已明确需求、愿意为稳定能力付费的专业用户</td>
+    </tr><tr>
+      <td class="num">4</td>
+      <td><a class="t-name" href="../tools/d-id.html">D-ID</a><div class="t-vendor">D-ID</div></td>
+      <td class="num">4.4</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费试用 + $5.99/月起</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr><tr>
+      <td class="num">5</td>
+      <td><a class="t-name" href="../tools/hedra.html">Hedra</a><div class="t-vendor">Hedra</div></td>
+      <td class="num">4.3</td>
+      <td class="nowrap">🆓 有</td>
+      <td class="nowrap">免费 + 付费</td>
+      <td>预算有限、想先试用再决策的场景</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><a href="../categories/digital-human.html">查看数字人与虚拟形象全部 10 款 →</a></p>
+</div>
+<div class="card">
+  <h2>📌 三条通用选型原则</h2>
+  <div class="decision">
+    <div class="dec-box good"><h4>✅ 值得坚持的习惯</h4><ul>
+      <li>先用免费版跑通真实任务，再决定是否付费</li>
+      <li>同类至少横向比 3 款，别只看评分第一</li>
+      <li>优先看"不适合谁"，排除项往往比推荐项更省时间</li>
+    </ul></div>
+    <div class="dec-box bad"><h4>⚠️ 常见误区</h4><ul>
+      <li>把"收录量大"当成"好用"，收录量几乎零成本</li>
+      <li>被"免费"吸引，忽略免费额度上限与导出限制</li>
+      <li>只看功能列表不看价格形态，用量型产品最容易超支</li>
+    </ul></div>
+  </div>
+</div>
+<div class="ad-slot"><b>广告位</b><span>选型指南页广告容器</span></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-links">
+    <a href="../index.html">首页</a>
+    <a href="../compare/pricing.html">定价对比表</a>
+    <a href="../rankings/free.html">免费工具榜</a>
+    <a href="../rankings/paid.html">付费工具榜</a>
+    <a href="../decisions/">选型指南</a>
+    <a href="../sitemap.xml">站点地图</a>
+  </div>
+  <p>AI超市 © 2026 · 收录 333 款主流AI工具 · 最近更新 2026-12-16 · 每日更新 · 拒绝套壳站</p>
+  <p>本站仅做工具收录和介绍，各工具版权归原作者所有；价格与功能以官网为准。</p>
+</div></footer>
+</body>
+</html>
