@@ -646,7 +646,9 @@
         .deep-links .dl b { font-size: 0.87rem; font-weight: 600; }
         .deep-links .dl span { font-size: 0.73rem; color: var(--muted); }
         /* 页脚联系方式 */
-        .foot-contact { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+        .foot-contact { margin: 10px 0 4px; }
+        .foot-contact .fc-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 7px; }
+        .foot-contact .fc-items { display: flex; gap: 8px; flex-wrap: wrap; }
         .foot-contact a, .foot-contact button {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 99px;
             padding: 4px 13px; font-size: 0.76rem; color: var(--muted); cursor: pointer;
@@ -663,6 +665,7 @@
         }
         .side-entry a { display: block; color: var(--accent-light); font-size: 0.83rem; margin-top: 4px; text-decoration: none; }
         .side-entry a:hover { text-decoration: underline; }
+        .side-entry .sc-label { font-size: 0.76rem; color: var(--muted); margin-top: 9px; }
         .side-entry .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
         .side-entry .row a { margin-top: 0; }
         .side-entry button {
@@ -716,6 +719,7 @@
             <div class="side-entry">
                 <div>💬 有建议要提？有错误要报？</div>
                 <a href="/ai-supermarket/contact/">留言板 · 站内信 →</a>
+                <div class="sc-label">商务对接联系方式：</div>
                 <div class="row">
                     <button type="button" data-copy-wx title="复制微信号">微信 15811238817</button>
                     <a href="mailto:715786327@qq.com" title="发送邮件">发邮件</a>
@@ -825,9 +829,12 @@
         </div>
         <!-- 联系方式 -->
         <div class="foot-contact" id="footContact">
-            <button type="button" data-copy-wx>💬 微信 15811238817（同微信）</button>
-            <a href="mailto:715786327@qq.com">📮 715786327@qq.com</a>
-            <a href="tel:+8615811238817">📱 15811238817</a>
+            <div class="fc-title">商务对接联系方式：</div>
+            <div class="fc-items">
+                <button type="button" data-copy-wx>💬 微信 15811238817（同微信）</button>
+                <a href="mailto:715786327@qq.com">📮 715786327@qq.com</a>
+                <a href="tel:+8615811238817">📱 15811238817</a>
+            </div>
         </div>
         <!-- 广告位 3：页脚 -->
         <div class="ad-slot" id="adFooterSlot">

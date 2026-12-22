@@ -227,10 +227,13 @@ td.nowrap{white-space:nowrap}
 }
 .mb-tab.active{background:linear-gradient(135deg,#8b5cf6,#a78bfa);border-color:transparent;color:#fff;font-weight:600}
 /* 页脚联系方式行 */
-.foot-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.foot-contact{margin:10px 0 4px}
+.foot-contact .fc-title{font-size:.78rem;color:var(--muted);margin-bottom:7px}
+.foot-contact .fc-items{display:flex;gap:8px;flex-wrap:wrap}
 .foot-contact a,.foot-contact button{
   background:var(--bg-card2);border:1px solid var(--border);border-radius:99px;
   padding:4px 12px;font-size:.76rem;color:var(--muted);cursor:pointer;font-family:inherit;
+  text-decoration:none;
 }
 .foot-contact a:hover,.foot-contact button:hover{border-color:var(--accent-light);color:var(--accent-light);text-decoration:none}
 /* 侧边栏留言入口 */
