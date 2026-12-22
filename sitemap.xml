@@ -31,6 +31,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://hu-simida12.github.io/ai-supermarket/contact/</loc>
+    
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hu-simida12.github.io/ai-supermarket/categories/chat.html</loc>
     
     <changefreq>weekly</changefreq>

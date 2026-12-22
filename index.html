@@ -645,6 +645,31 @@
         .deep-links .dl:hover { border-color: var(--accent-light); background: var(--bg-card-hover); text-decoration: none; }
         .deep-links .dl b { font-size: 0.87rem; font-weight: 600; }
         .deep-links .dl span { font-size: 0.73rem; color: var(--muted); }
+        /* 页脚联系方式 */
+        .foot-contact { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+        .foot-contact a, .foot-contact button {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 99px;
+            padding: 4px 13px; font-size: 0.76rem; color: var(--muted); cursor: pointer;
+            font-family: inherit; text-decoration: none;
+        }
+        .foot-contact a:hover, .foot-contact button:hover {
+            border-color: var(--accent-light); color: var(--accent-light); text-decoration: none;
+        }
+        /* 侧边栏留言入口 */
+        .side-entry {
+            margin-top: 16px; padding: 12px 14px; border: 1px solid var(--border);
+            border-radius: 12px; background: var(--bg-card); font-size: 0.8rem; color: var(--muted);
+            line-height: 1.6;
+        }
+        .side-entry a { display: block; color: var(--accent-light); font-size: 0.83rem; margin-top: 4px; text-decoration: none; }
+        .side-entry a:hover { text-decoration: underline; }
+        .side-entry .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+        .side-entry .row a { margin-top: 0; }
+        .side-entry button {
+            background: transparent; border: 1px solid var(--border); border-radius: 8px;
+            padding: 3px 10px; font-size: 0.72rem; color: var(--muted); cursor: pointer; font-family: inherit;
+        }
+        .side-entry button:hover { border-color: var(--accent-light); color: var(--accent-light); }
     </style>
 </head>
 <body>
@@ -687,6 +712,15 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-title">📂 工具分类</div>
             <ul class="category-list" id="categoryList"></ul>
+            <!-- 留言 / 站内信入口 -->
+            <div class="side-entry">
+                <div>💬 有建议要提？有错误要报？</div>
+                <a href="/ai-supermarket/contact/">留言板 · 站内信 →</a>
+                <div class="row">
+                    <button type="button" data-copy-wx title="复制微信号">微信 15811238817</button>
+                    <a href="mailto:715786327@qq.com" title="发送邮件">发邮件</a>
+                </div>
+            </div>
         </aside>
         <main class="content">
             <div class="section-header">
@@ -786,7 +820,14 @@
             <a href="/ai-supermarket/rankings/free.html">🆓 免费工具榜</a>
             <a href="/ai-supermarket/rankings/paid.html">💎 付费工具榜</a>
             <a href="/ai-supermarket/decisions/">🧭 按任务选型</a>
+            <a href="/ai-supermarket/contact/">✉️ 留言与站内信</a>
             <a href="/ai-supermarket/sitemap.xml">站点地图</a>
+        </div>
+        <!-- 联系方式 -->
+        <div class="foot-contact" id="footContact">
+            <button type="button" data-copy-wx>💬 微信 15811238817（同微信）</button>
+            <a href="mailto:715786327@qq.com">📮 715786327@qq.com</a>
+            <a href="tel:+8615811238817">📱 15811238817</a>
         </div>
         <!-- 广告位 3：页脚 -->
         <div class="ad-slot" id="adFooterSlot">
@@ -1238,11 +1279,37 @@
         }
         window.loadChannelStats = loadChannelStats;
 
-        /* ============ 9. 启动 ============ */
+        /* ============ 9. 联系方式复制（微信 / 邮箱） ============ */
+        var CONTACT = {
+            wechat: '15811238817',
+            email: '715786327@qq.com'
+        };
+        window.AISUP_CONTACT = CONTACT;
+
+        function bindContactCopy(){
+            var nodes = document.querySelectorAll('[data-copy-wx],[data-copy-mail]');
+            Array.prototype.forEach.call(nodes, function(btn){
+                if(btn.__bound) return;
+                btn.__bound = true;
+                btn.addEventListener('click', function(){
+                    var isWx = btn.hasAttribute('data-copy-wx');
+                    var val = isWx ? CONTACT.wechat : CONTACT.email;
+                    copyText(val).then(function(){
+                        toast(isWx ? '✅ 微信号已复制：' + val : '✅ 邮箱已复制：' + val);
+                    }).catch(function(){
+                        toast('复制失败，请手动记录：' + val);
+                    });
+                });
+            });
+        }
+        window.bindContactCopy = bindContactCopy;
+
+        /* ============ 10. 启动 ============ */
         function boot(){
             recordChannel();
             renderSourceBadge();
             renderAds();
+            bindContactCopy();
 
             var sb = document.getElementById('shareSiteBtn');
             if(sb) sb.addEventListener('click', function(){
@@ -2228,6 +2295,7 @@
                         <button class="btn btn-primary btn-sm" onclick="shareTool(${tool.id}, this)">📤 分享此工具</button>
                         <button class="btn btn-outline btn-sm" onclick="copyToolLink(${tool.id}, this)">🔗 复制链接</button>
                         <a class="btn btn-outline btn-sm" href="${wbToolPageUrl(tool)}" target="_blank" rel="noopener">📄 独立详情页</a>
+                        <a class="btn btn-outline btn-sm" href="/ai-supermarket/contact/?type=report&tool=${encodeURIComponent(tool.name)}">📝 反馈此工具</a>
                     </div>
                     <p style="font-size:0.74rem;color:var(--muted);margin-top:8px;">独立页含完整定价档位表、选型结论与 FAQ，微信/抖音分享时带独立封面图。</p>
                 </div>

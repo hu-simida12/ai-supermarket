@@ -154,3 +154,95 @@ td.nowrap{white-space:nowrap}
 .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .stat-pill{background:var(--bg-card2);border:1px solid var(--border);border-radius:99px;padding:4px 12px;font-size:.78rem;color:var(--muted)}
 .stat-pill b{color:var(--accent-light)}
+
+/* ===== 联系方式 / 留言 / 站内信 ===== */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:6px}
+.contact-card{
+  background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;
+  display:flex;gap:13px;align-items:flex-start;
+}
+.contact-card .ic{
+  width:40px;height:40px;border-radius:11px;background:rgba(139,92,246,.14);
+  border:1px solid rgba(167,139,250,.3);display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;flex:0 0 auto;
+}
+.contact-card .lb{font-size:.76rem;color:var(--muted);margin-bottom:3px}
+.contact-card .vl{font-size:.95rem;font-weight:600;color:var(--text);word-break:break-all}
+.contact-card .vl a{color:var(--accent-light)}
+.contact-card .hint{font-size:.72rem;color:var(--muted);margin-top:5px}
+.contact-card .btn{margin-top:9px}
+
+/* 表单 */
+.mb-form{display:grid;gap:14px}
+.mb-field{display:grid;gap:6px}
+.mb-field label{font-size:.83rem;color:var(--muted);font-weight:500}
+.mb-field label .req{color:var(--danger)}
+.mb-field input,.mb-field select,.mb-field textarea{
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  padding:10px 13px;color:var(--text);font-size:.88rem;font-family:inherit;outline:none;
+  transition:border-color .2s;width:100%;
+}
+.mb-field input:focus,.mb-field select:focus,.mb-field textarea:focus{border-color:var(--accent)}
+.mb-field textarea{min-height:130px;resize:vertical;line-height:1.65}
+.mb-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.mb-field .tip{font-size:.73rem;color:var(--muted)}
+.mb-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.mb-row{grid-template-columns:1fr}}
+.mb-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.mb-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mb-actions .btn{padding:11px 22px}
+.mb-submit-note{font-size:.76rem;color:var(--muted);line-height:1.6}
+
+/* 留言列表 */
+.mb-item{
+  background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;
+  padding:13px 15px;margin-bottom:10px;
+}
+.mb-item-hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.mb-item-body{font-size:.88rem;color:var(--text);line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.mb-item-body.muted{color:var(--muted);font-size:.82rem;margin-top:5px}
+.mb-time{font-size:.72rem;color:var(--muted);margin-left:auto}
+.mb-badge{
+  font-size:.71rem;padding:2px 9px;border-radius:99px;background:rgba(139,92,246,.14);
+  border:1px solid rgba(139,92,246,.3);color:var(--accent-light);
+}
+.mb-badge.ok{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.3);color:#6ee7b7}
+.mb-badge.wait{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.3);color:#fcd34d}
+.mb-empty{
+  text-align:center;color:var(--muted);font-size:.85rem;padding:26px 14px;
+  background:var(--bg-card2);border:1px dashed var(--border);border-radius:12px;
+}
+.mb-reply{
+  margin-top:9px;padding:9px 13px;background:rgba(16,185,129,.07);
+  border-left:3px solid var(--success);border-radius:0 8px 8px 0;
+}
+.mb-reply b{font-size:.82rem;color:#6ee7b7}
+.mb-reply span{font-size:.71rem;color:var(--muted);margin-left:8px}
+.mb-reply p{font-size:.84rem;color:#cbd5e1;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.mb-link{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--accent-light)}
+.mb-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.mb-tab{
+  background:var(--bg-card2);border:1px solid var(--border);border-radius:99px;
+  padding:7px 16px;font-size:.83rem;color:var(--muted);cursor:pointer;font-family:inherit;
+}
+.mb-tab.active{background:linear-gradient(135deg,#8b5cf6,#a78bfa);border-color:transparent;color:#fff;font-weight:600}
+/* 页脚联系方式行 */
+.foot-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.foot-contact a,.foot-contact button{
+  background:var(--bg-card2);border:1px solid var(--border);border-radius:99px;
+  padding:4px 12px;font-size:.76rem;color:var(--muted);cursor:pointer;font-family:inherit;
+}
+.foot-contact a:hover,.foot-contact button:hover{border-color:var(--accent-light);color:var(--accent-light);text-decoration:none}
+/* 侧边栏留言入口 */
+.side-entry{
+  margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;
+  background:var(--bg-card2);font-size:.8rem;color:var(--muted);line-height:1.6;
+}
+.side-entry a{display:block;color:var(--accent-light);font-size:.83rem;margin-top:3px}
+.side-entry .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px}
+.side-entry .row a{margin-top:0}
+.side-entry button{
+  background:transparent;border:1px solid var(--border);border-radius:8px;
+  padding:3px 9px;font-size:.72rem;color:var(--muted);cursor:pointer;font-family:inherit;
+}
+.side-entry button:hover{border-color:var(--accent-light);color:var(--accent-light)}

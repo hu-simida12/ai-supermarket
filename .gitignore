@@ -1,0 +1,14 @@
+# 临时调试文件（截图、探针脚本）
+_*.png
+_*.py
+_*.html
+_t*.html
+_probe*.py
+_shot_*.png
+_dump.html
+_live*.html
+live_check.html
+
+# 系统文件
+.DS_Store
+Thumbs.db

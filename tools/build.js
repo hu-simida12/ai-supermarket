@@ -357,6 +357,7 @@ ${o.extraHead || ''}
     <a class="btn btn-sm" href="${rel}rankings/free.html">🆓 免费榜</a>
     <a class="btn btn-sm" href="${rel}rankings/paid.html">💎 付费榜</a>
     <a class="btn btn-sm" href="${rel}decisions/">🧭 选型指南</a>
+    <a class="btn btn-sm" href="${rel}contact/">✉️ 留言</a>
   </nav>
 </div></header>
 <main class="wrap">
@@ -369,10 +370,15 @@ ${o.body}
     <a href="${rel}rankings/free.html">免费工具榜</a>
     <a href="${rel}rankings/paid.html">付费工具榜</a>
     <a href="${rel}decisions/">选型指南</a>
+    <a href="${rel}contact/">留言与站内信</a>
     <a href="${rel}sitemap.xml">站点地图</a>
   </div>
   <p>AI超市 © ${new Date().getFullYear()} · 收录 ${tools.length} 款主流AI工具 · 最近更新 ${lastUpdate} · 每日更新 · 拒绝套壳站</p>
   <p>本站仅做工具收录和介绍，各工具版权归原作者所有；价格与功能以官网为准。</p>
+  <div class="foot-contact">
+    <span>💬 微信 15811238817（同微信）</span>
+    <span>📮 715786327@qq.com</span>
+  </div>
 </div></footer>
 </body>
 </html>`;
@@ -994,6 +1000,20 @@ ${taskMap.map(task => {
     }));
 }
 
+/* ---------- 10.5 联系 / 留言页（由模板生成，保证工具数与更新日期口径一致） ---------- */
+{
+    const tplPath = path.join(ROOT, 'templates', 'contact.html');
+    if (fs.existsSync(tplPath)) {
+        let html = fs.readFileSync(tplPath, 'utf8');
+        html = html.replace(/\{\{TOOL_COUNT\}\}/g, String(tools.length))
+                   .replace(/\{\{LAST_UPDATE\}\}/g, lastUpdate);
+        writePage('contact/index.html', html);
+        LOG('生成联系/留言页 contact/index.html');
+    } else {
+        LOG('⚠️ 未找到 templates/contact.html，跳过联系页生成');
+    }
+}
+
 /* ---------- 11. sitemap / robots ---------- */
 {
     const urls = [];
@@ -1002,6 +1022,7 @@ ${taskMap.map(task => {
     urls.push({ loc: SITE + '/rankings/free.html', pri: '0.8' });
     urls.push({ loc: SITE + '/rankings/paid.html', pri: '0.8' });
     urls.push({ loc: SITE + '/decisions/', pri: '0.9' });
+    urls.push({ loc: SITE + '/contact/', pri: '0.7' });
     categories.filter(c => c.id !== 'all').forEach(c => {
         if (tools.some(t => t.cat === c.id)) urls.push({ loc: SITE + '/categories/' + (SLUG_MAP[c.id] || c.id) + '.html', pri: '0.8' });
     });

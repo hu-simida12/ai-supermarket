@@ -21,13 +21,53 @@
 | 付费榜单 | `rankings/paid.html` | 按月订阅价从低到高排序，用量计费类单列 |
 | 定价对比表 | `compare/pricing.html` | 全站 333 款价格横向对比 |
 | 选型指南 | `decisions/index.html` | 按任务（16 类需求）给出选型结论 |
+| 联系与留言 | `contact/index.html` | 联系方式、留言板、站内信 |
 | 联盟跳转页 | `go.html` | 记录 90 天 ref cookie 后跳转，防参数丢失 |
 | 开放数据 | `data/tools.json` | 结构化工具数据，可供外部/Agent 调用 |
-| 站点地图 | `sitemap.xml` + `robots.txt` | 收录 364 条 URL |
+| 站点地图 | `sitemap.xml` + `robots.txt` | 收录 365 条 URL |
 
 ---
 
-## 二、唯一数据源（重要）
+## 二、联系方式与留言机制
+
+| 渠道 | 值 |
+|---|---|
+| 微信 | **15811238817**（同微信） |
+| 电话 / 短信 | 15811238817 |
+| 邮箱 | **715786327@qq.com** |
+
+### 留言 / 站内信如何工作（无后端方案）
+
+纯静态站没有服务端，留言与站内信借 **GitHub Issues 作存储层**：
+
+```
+访客填表 → 跳转 GitHub 预填 issue 页 → 确认提交 → 留言进入仓库 Issues
+                                                        ↓
+                        页面用公开 API 读取（匿名可读，无需 token）
+                            ↓                    ↓
+                     公开留言板展示        issue 评论 = 站方回复 = 站内信
+```
+
+- **留言提交**：`assets/message.js` 生成 GitHub 新建 issue 的预填 URL（标题带类型前缀、自动带 `labels=message`、正文含留言人/来源页面/提交时间），用户确认后即发布
+- **公开留言板**：读取 `GET /repos/hu-simida12/ai-supermarket/issues?labels=message`，所有访客可见
+- **站内信**：本地 `localStorage` 键 `aisup_my_messages` 记录本人留言，并每 90 秒拉取对应 issue 的评论，回复自动出现在「站内信」区块
+- **防垃圾**：蜜罐字段（`#mbWebsite`）+ 长度校验（5–3000 字）
+- **降级**：API 8 秒超时或失败时显示备用联系方式（微信/邮箱）
+
+> 站方回复方式：在 GitHub 仓库对应 issue 下评论即可，前端会自动显示。
+
+### 入口位置
+
+| 位置 | 内容 |
+|---|---|
+| 侧边栏底部 | 留言板链接 + 复制微信号 + 发邮件 |
+| 页脚 | 微信 / 邮箱 / 电话 + 留言板入口 |
+| 工具详情弹层 | 「📝 反馈此工具」（自动预填工具名跳留言页） |
+| 静态页导航 | 所有页面顶栏均有「✉️ 留言」 |
+
+---
+
+## 三、唯一数据源（重要）
 
 **`index.html` 内的 `const tools = [...]` 是唯一数据源。**
 
@@ -37,9 +77,10 @@
 node tools/build.js
 ```
 
-构建脚本会重新生成 `tools/`、`categories/`、`rankings/`、`compare/`、`decisions/`、`sitemap.xml`、`robots.txt`、`data/tools.json` 共 367 个文件。
+构建脚本会重新生成 `tools/`、`categories/`、`rankings/`、`compare/`、`decisions/`、`contact/`、`sitemap.xml`、`robots.txt`、`data/tools.json` 共 364 个文件。
 
 > ⚠️ **改动 tools 数组后必须重跑构建脚本**，否则静态页与主站数据会不一致。
+> 联系页由 `templates/contact.html` 生成，其中的 `{{TOOL_COUNT}}` / `{{LAST_UPDATE}}` 占位符会被自动替换 —— 改联系页请改模板，不要改 `contact/index.html`（会被覆盖）。
 
 ### 工具记录字段格式
 
@@ -62,7 +103,7 @@ node tools/build.js
 
 ---
 
-## 三、商业化开关（集中配置）
+## 四、商业化开关（集中配置）
 
 全部在 `index.html` 的 `AISUP_CONFIG` 对象中，改一处即可全局生效：
 
@@ -89,7 +130,7 @@ var CONFIG = {
 
 ---
 
-## 四、分享与转发
+## 五、分享与转发
 
 主站与所有静态页均支持：
 
@@ -104,7 +145,7 @@ var CONFIG = {
 
 ---
 
-## 五、渠道归因与统计
+## 六、渠道归因与统计
 
 ### 埋点方式
 
@@ -135,7 +176,7 @@ douyin   xiaohongshu   bilibili   zhihu   weibo   seo   direct
 
 ---
 
-## 六、SEO 与结构化数据
+## 七、SEO 与结构化数据
 
 - `og:image` / `twitter:image`：`assets/og.png`（1200×630，Edge 无头渲染生成，源文件 `tools/og-cover.html`）
 - 主站 JSON-LD：`WebSite` + `SearchAction` + `ItemList`
@@ -152,7 +193,7 @@ msedge --headless --disable-gpu --screenshot="<repo>/assets/og.png" --window-siz
 
 ---
 
-## 七、本地开发
+## 八、本地开发
 
 ```bash
 # 构建静态页
@@ -165,7 +206,7 @@ python -m http.server 8080
 
 ---
 
-## 八、免责声明
+## 九、免责声明
 
 本站仅做工具收录和介绍，各工具版权归原作者所有。价格与功能信息收录自公开渠道，随厂商调整而变化，**请以官网最新信息为准**。本站与各工具厂商无推广关系。
 
